@@ -1,0 +1,4 @@
+JZENABLE RESTORE START
+step: write JMCR=0 (disable)
+step: write JPR=0 (clear)
+DONE

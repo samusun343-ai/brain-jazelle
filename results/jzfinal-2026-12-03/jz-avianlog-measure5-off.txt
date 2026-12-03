@@ -1,0 +1,10 @@
+M1 ce_entry reached
+M1b stderr open
+arg[0]=avian
+arg[1]=-Xmx24m
+arg[2]=-cp
+arg[3]=\Storage Card\アプリ\JzFinal\jzmeasure5.jar
+arg[4]=JzMeasure5Main
+arg[5]=\Storage Card\jzmeasure5-off.txt
+M2 before main
+M3 main returned 0

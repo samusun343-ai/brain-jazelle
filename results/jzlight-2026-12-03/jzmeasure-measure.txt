@@ -1,0 +1,28 @@
+JZMEASURE BEGIN
+BEGIN ldc2w
+RESULT ldc2w PASS got=1234605616436508552
+BEGIN getstatic
+RESULT getstatic PASS got=4660
+BEGIN putstatic
+RESULT putstatic PASS got=22136
+BEGIN getfield
+RESULT getfield PASS got=9029
+BEGIN getfieldL
+RESULT getfieldL PASS got=1084818905618843912
+BEGIN putfield
+RESULT putfield PASS got=13398
+BEGIN invokevirtual
+RESULT invokevirtual PASS got=16
+BEGIN invokestatic
+RESULT invokestatic PASS got=102
+SETUP measure-instance
+BEGIN invokespecial
+RESULT invokespecial PASS got=17
+BEGIN invokeinterface
+RESULT invokeinterface PASS got=105
+BEGIN invokedynamic
+RESULT invokedynamic PASS got=105
+BEGIN new
+RESULT new PASS got=1
+BEGIN anewarray
+RESULT anewarray PASS got=3

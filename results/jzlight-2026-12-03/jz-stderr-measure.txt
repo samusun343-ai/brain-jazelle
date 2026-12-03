@@ -1,0 +1,1033 @@
+jazelle: eligible java/lang/Object.<init>
+jazelle: measure=1 (unmeasured-opcode battery, r8 guard on)
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible avian/Data.nextPowerOfTwo
+jzmeas: avian/Data.nextPowerOfTwo raw=1 pc=15 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.t_ldc2w
+jzmeas: JzMeasure.t_ldc2w raw=2 pc=0 op=0x14 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.t_getstatic
+jzmeas: JzMeasure.t_getstatic raw=2 pc=0 op=0xb2 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.t_putstatic
+jzmeas: JzMeasure.t_putstatic raw=2 pc=1 op=0xb3 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.t_getfield
+jzmeas: JzMeasure.t_getfield raw=2 pc=1 op=0xb4 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.t_getfieldL
+jzmeas: JzMeasure.t_getfieldL raw=2 pc=1 op=0xb4 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.t_putfield
+jzmeas: JzMeasure.t_putfield raw=2 pc=2 op=0xb5 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.t_invokevirtual
+jzmeas: JzMeasure.t_invokevirtual raw=2 pc=2 op=0xb6 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzTarget.f
+jzmeas: JzTarget.f raw=1 pc=5 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.t_invokestatic
+jzmeas: JzMeasure.t_invokestatic raw=2 pc=1 op=0xb8 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzTarget.g
+jzmeas: JzTarget.g raw=1 pc=4 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.<init>
+jzmeas: JzMeasure.<init> raw=2 pc=1 op=0xb7 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.t_special
+jzmeas: JzMeasure.t_special raw=2 pc=2 op=0xb7 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzBase.baseVal
+jzmeas: JzBase.baseVal raw=1 pc=4 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.t_invokeinterface
+jzmeas: JzMeasure.t_invokeinterface raw=2 pc=2 op=0xb9 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzImpl.h
+jzmeas: JzImpl.h raw=1 pc=4 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.t_indy
+jzmeas: JzMeasure.t_indy raw=2 pc=0 op=0xba ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/invoke/LambdaMetafactory.indexOf
+jzmeas: java/lang/invoke/LambdaMetafactory.indexOf raw=1 pc=16 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible avian/Stream.set4
+jzmeas: avian/Stream.set4 raw=1 pc=51 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible avian/Stream.set4
+jzmeas: avian/Stream.set4 raw=1 pc=51 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible avian/Stream.set4
+jzmeas: avian/Stream.set4 raw=1 pc=51 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Math.max
+jzmeas: java/lang/Math.max raw=1 pc=10 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.isWhitespace
+jzmeas: java/lang/Character.isWhitespace raw=1 pc=29 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.isWhitespace
+jzmeas: java/lang/Character.isWhitespace raw=1 pc=29 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.toUpperCase
+jzmeas: java/lang/Character.toUpperCase raw=1 pc=22 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.toUpperCase
+jzmeas: java/lang/Character.toUpperCase raw=1 pc=22 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.toUpperCase
+jzmeas: java/lang/Character.toUpperCase raw=1 pc=22 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.toUpperCase
+jzmeas: java/lang/Character.toUpperCase raw=1 pc=22 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.toUpperCase
+jzmeas: java/lang/Character.toUpperCase raw=1 pc=22 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.isWhitespace
+jzmeas: java/lang/Character.isWhitespace raw=1 pc=29 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.isWhitespace
+jzmeas: java/lang/Character.isWhitespace raw=1 pc=29 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.toUpperCase
+jzmeas: java/lang/Character.toUpperCase raw=1 pc=22 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.toUpperCase
+jzmeas: java/lang/Character.toUpperCase raw=1 pc=22 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.toUpperCase
+jzmeas: java/lang/Character.toUpperCase raw=1 pc=22 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.toUpperCase
+jzmeas: java/lang/Character.toUpperCase raw=1 pc=22 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Character.toUpperCase
+jzmeas: java/lang/Character.toUpperCase raw=1 pc=22 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzTarget.lambdaBody
+jzmeas: JzTarget.lambdaBody raw=1 pc=4 op=0xac ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.t_new
+jzmeas: JzMeasure.t_new raw=2 pc=0 op=0xbb ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible JzMeasure.t_anewarray
+jzmeas: JzMeasure.t_anewarray raw=2 pc=1 op=0xbd ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/lang/Object.<init>
+jzmeas: java/lang/Object.<init> raw=1 pc=0 op=0xb1 ded=0x0 e408=0 cfg=0
+jazelle: eligible java/io/OutputStream.flush
+jzmeas: java/io/OutputStream.flush raw=1 pc=0 op=

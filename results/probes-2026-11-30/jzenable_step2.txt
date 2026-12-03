@@ -1,0 +1,4 @@
+JZENABLE STEP2 START
+step: write JMCR=1 (JE=1) (MCR p14,7,c2)
+WRITE_OK
+DONE

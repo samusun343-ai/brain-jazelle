@@ -1,0 +1,13 @@
+M1 ce_entry reached
+M1b stderr open
+arg[0]=avian
+arg[1]=-Davian.jazelle=true
+arg[2]=-Davian.jazelle.measure=true
+arg[3]=-Davian.jazelle.trace=true
+arg[4]=-Xmx24m
+arg[5]=-cp
+arg[6]=\Storage Card\アプリ\JzFinal\jzmeasure5.jar
+arg[7]=JzMeasure5Main
+arg[8]=\Storage Card\jzmeasure5-measure.txt
+M2 before main
+M3 main returned 0

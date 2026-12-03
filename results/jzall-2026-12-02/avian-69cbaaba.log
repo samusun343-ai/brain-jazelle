@@ -1,0 +1,9 @@
+M1 ce_entry reached
+M1b stderr open
+arg[0]=avian
+arg[1]=-Xmx24m
+arg[2]=-cp
+arg[3]=\Storage Card\アプリ\JzAll\jzbench.jar
+arg[4]=JzBench
+arg[5]=\Storage Card\jzbench-off.txt
+M2 before main

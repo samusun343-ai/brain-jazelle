@@ -1,0 +1,5 @@
+JZBENCH BEGIN mode=bail
+CASE bailMix.a PASS got=-447786067
+CASE bailMix.b PASS got=-385718282
+CASE bailStore PASS got=5335
+JZBENCH END failures=0

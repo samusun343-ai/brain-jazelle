@@ -1,0 +1,70 @@
+DCPPROBE START (DCP/PXP/OCRAM physical map feasibility)
+== TARGET DCP phys=0x80028000 len=0x1000 (READ ONLY)
+step: resolve MmMapIoSpace in coredll
+coredll_handle=0x87ffe5b8
+MmMapIoSpace=0x00000000
+MmUnmapIoSpace=0x00000000
+step: resolve EdMmMapIoSpace in SharpLib.dll
+sharplib_handle=0x837988bc
+EdMmMapIoSpace=0x4072fe14
+step: DCP map via MmMapIoSpace
+M1_result=NOT_EXPORTED
+step: DCP map via VirtualAlloc+VirtualCopy
+M2_valloc=0x00190000
+M2_vcopy_ok=0
+M2_gle=0x00000032
+step: DCP map via SharpLib.EdMmMapIoSpace
+M3_result=0x00190000
+DCP_method=3
+DCP_va=0x00190000
+step: read DCP_CTRL=
+DCP_CTRL=0x30c00000
+step: read DCP_STAT=
+DCP_STAT=0x10000008
+step: read DCP_CAPABILITY0=
+DCP_CAPABILITY0=0x00000404
+step: read DCP_CAPABILITY1=
+DCP_CAPABILITY1=0x00070001
+DCP done
+== TARGET PXP phys=0x8002A000 len=0x1000 (READ ONLY)
+step: PXP map via MmMapIoSpace
+M1_result=NOT_EXPORTED
+step: PXP map via VirtualAlloc+VirtualCopy
+M2_valloc=0x001a0000
+M2_vcopy_ok=0
+M2_gle=0x00000032
+step: PXP map via SharpLib.EdMmMapIoSpace
+M3_result=0x001a0000
+PXP_method=3
+PXP_va=0x001a0000
+step: read PXP_CTRL=
+PXP_CTRL=0x000ca146
+step: read PXP_VERSION_cand_0x0F0=
+PXP_VERSION_cand_0x0F0=0x079b076c
+PXP done
+== TARGET OCRAM phys=0x00000000 len=0x20000
+step: OCRAM map via MmMapIoSpace
+M1_result=NOT_EXPORTED
+step: OCRAM map via VirtualAlloc+VirtualCopy
+M2_valloc=0x001b0000
+M2_vcopy_ok=0
+M2_gle=0x00000032
+step: OCRAM map via SharpLib.EdMmMapIoSpace
+M3_result=0x001b0000
+OCRAM_method=3
+OCRAM_va=0x001b0000
+step: read OCRAM_first_word=
+OCRAM_first_word=0x0000014f
+step: read OCRAM_word_at_0x10000=
+OCRAM_word_at_0x10000=0x00000000
+step: OCRAM tail: save original 16 words
+OCRAM_tail_orig0=0xe0702a45
+OCRAM_tail_orig15=0xfff00c1a
+step: OCRAM tail: WRITE test pattern (only write in this probe)
+step: OCRAM tail: read back pattern
+OCRAM_write_test_ok=1
+step: OCRAM tail: RESTORE original values
+step: OCRAM tail: verify restore
+OCRAM_restore_ok=1
+OCRAM done
+DCPPROBE DONE

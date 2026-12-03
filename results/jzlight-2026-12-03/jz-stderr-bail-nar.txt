@@ -1,0 +1,2 @@
+jazelle: nar=1 (array ops forced to handlers)
+jazelle: runs=126 returned=123 bail=3 npe=0 aioobe=0 cfginv=0 entry408=0

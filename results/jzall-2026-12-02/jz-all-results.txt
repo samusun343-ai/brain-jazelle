@@ -1,0 +1,8 @@
+jz-all master launcher start
+runs: bench off/on/nar, measure off/on/measure, dcp
+gmfn_len=35
+moddir_ok=1
+
+===== [1/7] bench off (avian-jzb, interpreter) =====
+cand moddir attr=128
+using moddir pid=75038798

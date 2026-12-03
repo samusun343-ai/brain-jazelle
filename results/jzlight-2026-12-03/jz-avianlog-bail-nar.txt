@@ -1,0 +1,13 @@
+M1 ce_entry reached
+M1b stderr open
+arg[0]=avian
+arg[1]=-Davian.jazelle=true
+arg[2]=-Davian.jazelle.nar=true
+arg[3]=-Xmx24m
+arg[4]=-cp
+arg[5]=\Storage Card\アプリ\JzLight\jzbench.jar
+arg[6]=JzBench
+arg[7]=\Storage Card\jzbail-nar.txt
+arg[8]=bail
+M2 before main
+M3 main returned 0

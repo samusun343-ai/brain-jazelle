@@ -1,0 +1,1 @@
+jazelle: runs=251 returned=251 bail=0 npe=0 aioobe=0 cfginv=1 entry408=0

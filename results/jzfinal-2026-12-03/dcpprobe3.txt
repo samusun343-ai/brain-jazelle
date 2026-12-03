@@ -1,0 +1,92 @@
+DCPPROBE3 START (route A: LockPages variants; route B: DCP SHA-256 job from OCRAM)
+step: resolve LockPages/UnlockPages in coredll
+coredll_handle=0x87ffe5b8
+LockPages=0x400240ec
+UnlockPages=0x40024140
+step: resolve EdMmMapIoSpace in SharpLib.dll
+sharplib_handle=0x8387eaec
+EdMmMapIoSpace=0x4072fe14
+== ROUTE A: LockPages fOptions variants
+step: A variant 0x30_orig_probe2: alloc 2-page buffer
+A_buf_va=0x00190000
+evict_checksum=0x864f0000
+step: A call LockPages(buf, 8192, pfn, 0x30_orig_probe2)
+A_variant=0x30_orig_probe2
+A_variant_ok=0
+A_variant_gle=0x00000006
+step: A variant 0x05_read_write: alloc 2-page buffer
+A_buf_va=0x00190000
+evict_checksum=0x864f0000
+step: A call LockPages(buf, 8192, pfn, 0x05_read_write)
+A_variant=0x05_read_write
+A_variant_ok=0
+A_variant_gle=0x00000006
+step: A variant 0x01_write: alloc 2-page buffer
+A_buf_va=0x00190000
+evict_checksum=0x864f0000
+step: A call LockPages(buf, 8192, pfn, 0x01_write)
+A_variant=0x01_write
+A_variant_ok=0
+A_variant_gle=0x00000006
+step: A variant 0x00_none: alloc 2-page buffer
+A_buf_va=0x00190000
+evict_checksum=0x864f0000
+step: A call LockPages(buf, 8192, pfn, 0x00_none)
+A_variant=0x00_none
+A_variant_ok=0
+A_variant_gle=0x00000006
+step: A variant 0x07_query_rw: alloc 2-page buffer
+A_buf_va=0x00190000
+evict_checksum=0x864f0000
+step: A call LockPages(buf, 8192, pfn, 0x07_query_rw)
+A_variant=0x07_query_rw
+A_variant_ok=0
+A_variant_gle=0x00000006
+A_result=FAIL_ALL_VARIANTS
+== ROUTE B: DCP SHA-256 job, buffers in OCRAM
+step: B map OCRAM (phys 0, 128 KiB) via M3
+B_ocram_va=0x00190000
+B_work_pa=0x00010000
+step: B save original OCRAM work area (4 KiB)
+B_save_va=0x001b0000
+B_ocram_orig_first=0x00000000
+B_ocram_orig_last=0xb113fe5a
+B_ocram_saved=1
+step: B map DCP registers via M3
+B_dcp_va=0x001c0000
+step: B read DCP baseline registers
+DCP_CTRL=0x30c00000
+DCP_STAT=0x10000008
+DCP_CHANNELCTRL_before=0x00000008
+DCP_CONTEXT_before=0xffff0000
+DCP_CAPABILITY1=0x00070001
+step: B prepare OCRAM work area via uncached mapping
+B_desc_control0=0x00003043
+B_desc_control1=0x00020000
+B_desc_source=0x00010200
+B_desc_payload=0x00010300
+step: B clear stale channel-0 status
+DCP_CH0_STAT_after_clear=0x00000000
+step: B write CONTEXT register (OCRAM context PA)
+DCP_CONTEXT_after=0x00010040
+step: B enable channel 0 in CHANNELCTRL
+DCP_CHANNELCTRL_after=0x00000009
+step: B kick: write CH0_CMDPTR then CH0_SEMA=1
+DCP_CH0_CMDPTR_readback=0x00010000
+DCP_CH0_SEMA_readback=0x00000000
+DCP_STAT_after_kick=0x10000009
+step: B poll descriptor status (bounded)
+B_poll_iters=0
+B_completed=1
+B_desc_status=0x00000001
+DCP_STAT_final=0x10000009
+DCP_CH0_STAT_final=0x00000000
+DCP_CH0_SEMA_final=0x00000000
+step: B read digest and compare
+B_DCP_digest_hex=ad1500f261ff10b49c7a1796a36103b02322ae5dde404141eacf018fbf1678ba
+B_digest_match=0
+B_digest_match_wordswapped=0
+B_result=FAIL_DIGEST_MISMATCH
+step: B restore original OCRAM work area
+B_ocram_restore_ok=1
+DCPPROBE3 DONE

@@ -1,0 +1,16 @@
+JZPROBE C START (BXJ execution test)
+step: read JIDR (MRC p14,7,c0)
+JIDR=0x64100004
+handler_table=0x00013000
+step: write JMCR=1 (JE=1) (MCR p14,7,c2)
+JMCR write returned (no fault)
+step: BXJ exec iconst_2,iconst_2,iadd,ireturn
+path=1
+cfginv_count=1
+result=0x00000004
+fault_lr=0x00000000
+unhandled_byte=0x00000000
+VERDICT: hardware bytecode execution CONFIRMED (2+2=4 via ireturn handler)
+step: restore JMCR=0 (JE=0)
+JMCR restored
+JZPROBE C DONE

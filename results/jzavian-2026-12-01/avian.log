@@ -1,0 +1,11 @@
+M1 ce_entry reached
+M1b stderr open
+arg[0]=avian
+arg[1]=-Davian.jazelle=true
+arg[2]=-Xmx24m
+arg[3]=-cp
+arg[4]=\Storage Card\アプリ\JzAvian\jztest.jar
+arg[5]=JzTest
+arg[6]=\Storage Card\jz-result-on.txt
+M2 before main
+M3 main returned 0

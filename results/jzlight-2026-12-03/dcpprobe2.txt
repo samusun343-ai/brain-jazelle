@@ -1,0 +1,22 @@
+DCPPROBE2 START (phase1: physical address; phase2: DCP SHA-256 job)
+step: resolve LockPages/UnlockPages in coredll
+coredll_handle=0x87ffe5b8
+LockPages=0x400240ec
+UnlockPages=0x40024140
+step: resolve EdMmMapIoSpace in SharpLib.dll
+sharplib_handle=0x8387eaec
+EdMmMapIoSpace=0x4072fe14
+== PHASE 1: physical address via LockPages
+step: P1 alloc 2-page user buffer
+P1_buf_va=0x00190000
+step: P1 fill pattern A via cached VA
+step: P1 evict data cache (512 KiB traffic)
+evict_checksum=0x864f0000
+step: P1 call LockPages(buf, 8192, pfn, READ|WRITE)
+P1_lockpages_ok=0
+P1_lockpages_gle=0x00000006
+P1_result=FAIL_LOCKPAGES_CALL
+PHASE 2 SKIPPED (phase 1 did not verify a physical address)
+step: cleanup: UnlockPages
+unlockpages_ok=0
+DCPPROBE2 DONE

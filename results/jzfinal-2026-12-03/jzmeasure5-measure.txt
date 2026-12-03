@@ -1,0 +1,22 @@
+JZMEASURE5 BEGIN
+BEGIN checkcast
+RESULT checkcast PASS got=1
+BEGIN checkcast_wrong
+RESULT checkcast_wrong PASS got=1
+BEGIN instanceof
+RESULT instanceof PASS got=1
+BEGIN instanceof_no
+RESULT instanceof_no PASS got=0
+BEGIN monitors
+RESULT monitors PASS got=1
+BEGIN multianewarray
+RESULT multianewarray PASS got=2
+BEGIN checkcast_null
+RESULT checkcast_null PASS got=1
+BEGIN instanceof_null
+RESULT instanceof_null PASS got=0
+BEGIN getfield_null
+RESULT getfield_null PASS got=1
+BEGIN monitorenter_null
+RESULT monitorenter_null PASS got=1
+JZMEASURE5 END failures=0
