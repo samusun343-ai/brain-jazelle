@@ -1,0 +1,365 @@
+/* probe_e2.c -- JzProbe E2 (WinCE 6.0 / ARM926EJ-S, PW-AJ2)
+ *
+ * E2: 仕様書 §5 の確定シーケンスで Jazelle へ進入する実験
+ * (reports/e1-e4-design.md の E2 設計に従う)。
+ *
+ * 前提 (ユーザーが述べた事実, 2026-12-06):
+ *   「winceにはjazelle対応が一切ないです」
+ *   - カーネルは Jazelle 状態の保存/復元や有効化を一切しない。
+ *     有効化と観測は全てこのプローブ側で完結させる。
+ *   - スレッド切替で CP14 の Jazelle 設定が保持される保証がない前提で、
+ *     JMCR 設定から BXJ までの区間にはシステムコールやスリープを
+ *     挟まず、単一スレッドの子プロセスで短く実行する (この子の
+ *     メインスレッドがそのまま実行し、区間内はログ書き込みもしない)。
+ *   - Jazelle 状態でフォルトした場合、カーネルは Jazelle を意識せず
+ *     通常の ARM 例外として処理するはずであり、捕捉は BER
+ *     (JIT デバッガ登録経路) に委ねる。プロセス内 VEH は使わない
+ *     (E1/E3 実機で配送が確認できなかったため)。
+ *
+ * ケース (各ケースは子プロセス、ケース内で進入を2回試行する):
+ *   e2_main  基本形: BXJ オペランド・lr の双方にバイトコード列アドレス
+ *   e2_lr    変種: lr のみにバイトコード列、オペランドは ARM 側復帰先
+ *   e2_op    変種: オペランドのみにバイトコード列、lr は ARM 側復帰先
+ *
+ * バイトコード列は最小構成: iconst_2, iconst_2, iadd, ireturn
+ * (0x05, 0x05, 0x60, 0xAC)。
+ *
+ * ハンドラ表: VirtualAlloc の 1024 バイト整列領域に実行時構築する。
+ * 各エントリには生成スタブへの分岐命令を書く。スタブは進入を記録し、
+ *   +0x410 (idx 260, Configuration Invalid) -> BXJ 再試行 (上限4回)
+ *   ireturn (idx 172)                        -> 結果を記録して退出
+ *   その他                                    -> 記録して退出
+ * 退出時は JMCR=0 / JPR=0 を書いて復元する (jz_e2_asm.s の jz_exit)。
+ *
+ * 安全規則 (設計書 §3): 設定レジスタは JIDR 以外を読まない。
+ * JOSCR には触らない。JMCR/JPR への書込みと BXJ のみを含む。
+ */
+#include "wincedef.h"
+
+DWORD read_jidr(void);
+void write_jmcr(DWORD v);
+void write_jpr(DWORD v);
+DWORD exec_jazelle(void);
+void jz_arm_exit_stub(void);
+extern DWORD jz_stub_addrs[264];
+
+/* ---------------- asm と共有するグローバル ---------------- */
+DWORD g_e2_arm_sp = 0;
+DWORD g_e2_hstack_top = 0;
+DWORD g_e2_table = 0;
+DWORD g_e2_jstack = 0;
+DWORD g_e2_locals = 0;
+DWORD g_e2_form_operand = 0;
+DWORD g_e2_form_lr = 0;
+DWORD g_e2_status = 0;
+DWORD g_e2_last_idx = 0;
+DWORD g_e2_hit_count[264];
+
+/* ---------------- 進入記録 ---------------- */
+#define E2_MAX_DETAIL 24
+typedef struct {
+    DWORD idx, lr, cpsr;
+    DWORD r[13];
+    DWORD saved_lr;
+    DWORD mem_valid;       /* ireturn 時のみ: r6 周辺ワードを採取したか */
+    DWORD mem_m8, mem_m4, mem_0, mem_p4;
+} E2Hit;
+static E2Hit g_hits[E2_MAX_DETAIL];
+static DWORD g_hit_detail = 0;
+static DWORD g_hit_total = 0;
+static DWORD g_jstack_lo = 0, g_jstack_hi = 0;
+
+void jz_record_hit(DWORD idx, DWORD java_pc, DWORD *saved, DWORD cpsr) {
+    DWORD i;
+    g_e2_last_idx = idx;
+    if (idx < 264) g_e2_hit_count[idx]++;
+    g_hit_total++;
+    if (g_hit_detail < E2_MAX_DETAIL) {
+        E2Hit *h = &g_hits[g_hit_detail++];
+        h->idx = idx; h->lr = java_pc; h->cpsr = cpsr;
+        for (i = 0; i < 13; i++) h->r[i] = saved[i];
+        h->saved_lr = saved[13];
+        h->mem_valid = 0;
+        h->mem_m8 = h->mem_m4 = h->mem_0 = h->mem_p4 = 0;
+        if (idx == 172) { /* ireturn: フラッシュ済みメモリスタックを読む */
+            DWORD sp = saved[6]; /* r6 = Java SP */
+            if (sp >= g_jstack_lo + 8 && sp + 8 <= g_jstack_hi) {
+                h->mem_m8 = *(DWORD *)(sp - 8);
+                h->mem_m4 = *(DWORD *)(sp - 4);
+                h->mem_0  = *(DWORD *)(sp);
+                h->mem_p4 = *(DWORD *)(sp + 4);
+                h->mem_valid = 1;
+            }
+        }
+    }
+}
+
+/* ---------------- 共通 (v3 と同じ骨格) ---------------- */
+static HANDLE g_log = (HANDLE)0;
+static WCHAR g_dir[260];
+
+static void mem_zero(void *p, DWORD n) {
+    volatile unsigned char *c = (volatile unsigned char *)p;
+    DWORD i; for (i = 0; i < n; i++) c[i] = 0;
+}
+static void make_path(WCHAR *out, const char *name) {
+    DWORD k = 0, j = 0;
+    while (g_dir[k]) { out[k] = g_dir[k]; k++; }
+    while (name[j]) { out[k++] = (WCHAR)(unsigned char)name[j]; j++; }
+    out[k] = 0;
+}
+static void log_open_path(const WCHAR *path, int truncate) {
+    g_log = CreateFileW(path, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE,
+                        (void *)0, truncate ? CREATE_ALWAYS : OPEN_ALWAYS,
+                        FILE_ATTRIBUTE_NORMAL, (HANDLE)0);
+    if (g_log != INVALID_HANDLE_VALUE && !truncate)
+        SetFilePointer(g_log, 0, (long *)0, FILE_END);
+}
+static void log_close(void) {
+    if (g_log && g_log != INVALID_HANDLE_VALUE) CloseHandle(g_log);
+    g_log = (HANDLE)0;
+}
+static void log_raw(const char *s, DWORD n) {
+    DWORD wr = 0; if (g_log && g_log != INVALID_HANDLE_VALUE) { WriteFile(g_log, s, n, &wr, (void *)0); FlushFileBuffers(g_log); }
+}
+static void log_str(const char *s) { DWORD n = 0; while (s[n]) n++; log_raw(s, n); }
+static void log_hex32(DWORD v) {
+    char buf[8]; int i;
+    for (i = 0; i < 8; i++) { DWORD nib = (v >> ((7 - i) * 4)) & 0xF; buf[i] = (char)(nib < 10 ? '0' + nib : 'A' + (nib - 10)); }
+    log_raw(buf, 8);
+}
+static void log_dec(DWORD v) {
+    char buf[10]; int n = 0;
+    if (v == 0) { log_raw("0", 1); return; }
+    while (v) { buf[n++] = (char)('0' + (v % 10)); v /= 10; }
+    while (n) { char c = buf[--n]; log_raw(&c, 1); }
+}
+static void log_kv_hex(const char *key, DWORD v) { log_str(key); log_str("=0x"); log_hex32(v); log_str("\r\n"); }
+static void log_kv_dec(const char *key, DWORD v) { log_str(key); log_str("="); log_dec(v); log_str("\r\n"); }
+
+/* ---------------- E2 実行領域 ---------------- */
+static DWORD g_bytecode = 0;
+static const unsigned char g_bc_bytes[8] = { 0x05, 0x05, 0x60, 0xAC, 0, 0, 0, 0 };
+/* iconst_2, iconst_2, iadd, ireturn */
+
+static int setup_areas(void) {
+    DWORD i;
+    DWORD table = (DWORD)VirtualAlloc((void *)0, 4096, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    DWORD jstack = (DWORD)VirtualAlloc((void *)0, 1024, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    DWORD locals = (DWORD)VirtualAlloc((void *)0, 256, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    DWORD hstack = (DWORD)VirtualAlloc((void *)0, 8192, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    DWORD bcode = (DWORD)VirtualAlloc((void *)0, 256, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    if (!table || !jstack || !locals || !hstack || !bcode) return 0;
+    mem_zero((void *)jstack, 1024);
+    mem_zero((void *)locals, 256);
+    mem_zero((void *)bcode, 256);
+    for (i = 0; i < 8; i++) ((unsigned char *)bcode)[i] = g_bc_bytes[i];
+    /* ハンドラ表: 各エントリに生成スタブへの ARM 分岐命令を書く */
+    for (i = 0; i < 264; i++) {
+        DWORD entry = table + i * 4;
+        DWORD dest = jz_stub_addrs[i];
+        ((DWORD *)table)[i] = 0xEA000000UL | (((dest - (entry + 8)) >> 2) & 0x00FFFFFFUL);
+    }
+    g_e2_table = table;
+    g_e2_jstack = jstack;
+    g_e2_locals = locals;
+    g_e2_hstack_top = hstack + 8192;
+    g_bytecode = bcode;
+    g_jstack_lo = jstack; g_jstack_hi = jstack + 1024;
+    return 1;
+}
+
+static void reset_records(void) {
+    DWORD i;
+    for (i = 0; i < 264; i++) g_e2_hit_count[i] = 0;
+    g_hit_detail = 0; g_hit_total = 0; g_e2_status = 0xFF;
+}
+
+static void dump_records(DWORD attempt) {
+    DWORD i, k;
+    log_str("E2 attempt "); log_dec(attempt); log_str(" records\r\n");
+    log_kv_dec(" hits_total", g_hit_total);
+    for (i = 0; i < 264; i++) {
+        if (g_e2_hit_count[i]) {
+            log_str(" HITCOUNT idx="); log_dec(i);
+            log_str(" off=0x"); log_hex32(i * 4);
+            log_kv_dec(" count", g_e2_hit_count[i]);
+        }
+    }
+    for (k = 0; k < g_hit_detail; k++) {
+        E2Hit *h = &g_hits[k];
+        log_str(" HIT idx="); log_dec(h->idx);
+        log_str(" off=0x"); log_hex32(h->idx * 4); log_str("\r\n");
+        log_kv_hex("  lr(java_pc)", h->lr);
+        log_kv_hex("  cpsr_at_entry", h->cpsr);
+        log_kv_hex("  saved_lr", h->saved_lr);
+        for (i = 0; i < 13; i++) {
+            log_str("  r"); log_dec(i); log_str("=0x"); log_hex32(h->r[i]); log_str("\r\n");
+        }
+        if (h->mem_valid) {
+            log_kv_hex("  mem[r6-8]", h->mem_m8);
+            log_kv_hex("  mem[r6-4]", h->mem_m4);
+            log_kv_hex("  mem[r6]", h->mem_0);
+            log_kv_hex("  mem[r6+4]", h->mem_p4);
+            log_kv_hex("  E2 result_candidate [r6-4]", h->mem_m4);
+        }
+    }
+}
+
+static void run_attempt(const char *name, DWORD attempt) {
+    DWORD st;
+    reset_records();
+    if (name[3] == 'm') {          /* e2_main: 双方にバイトコード列 */
+        g_e2_form_operand = g_bytecode;
+        g_e2_form_lr = g_bytecode;
+    } else if (name[3] == 'l') {   /* e2_lr: lr のみバイトコード列 */
+        g_e2_form_operand = (DWORD)(void *)jz_arm_exit_stub;
+        g_e2_form_lr = g_bytecode;
+    } else {                       /* e2_op: オペランドのみバイトコード列 */
+        g_e2_form_operand = g_bytecode;
+        g_e2_form_lr = (DWORD)(void *)jz_arm_exit_stub;
+    }
+    log_str("STEP attempt "); log_dec(attempt); log_str(": write JPR=0x1200, JMCR=0x20000001\r\n");
+    write_jpr(0x1200);
+    write_jmcr(0x20000001);
+    log_str("STEP attempt "); log_dec(attempt); log_str(": config written, before BXJ\r\n");
+    /* ここから BXJ まで (exec_jazelle 内) システムコール・スリープなし */
+    st = exec_jazelle();
+    log_str("STEP attempt "); log_dec(attempt); log_str(": returned from exec_jazelle\r\n");
+    log_kv_hex("E2 status", st);
+    log_kv_hex("E2 status_global", g_e2_status);
+    dump_records(attempt);
+    write_jmcr(0);
+    write_jpr(0);
+    log_str("STEP attempt "); log_dec(attempt); log_str(": restored JMCR=0 JPR=0\r\n");
+}
+
+/* ---------------- 子プロセス ---------------- */
+static void run_case(const char *name) {
+    DWORD jidr, att;
+    if (!setup_areas()) { log_str("E2 setup_areas FAILED (VirtualAlloc)\r\n"); return; }
+    log_kv_hex("E2 table", g_e2_table);
+    log_kv_hex("E2 jstack", g_e2_jstack);
+    log_kv_hex("E2 locals", g_e2_locals);
+    log_kv_hex("E2 bytecode_addr", g_bytecode);
+    jidr = read_jidr();
+    log_kv_hex("E1 jidr", jidr);
+    for (att = 1; att <= 2; att++) run_attempt(name, att);
+}
+static void child_main(const char *name) {
+    WCHAR path[300]; char fn[40]; DWORD k = 0, j;
+    { const char *a = "jze2_"; while (a[k]) { fn[k] = a[k]; k++; } }
+    for (j = 0; name[j]; j++) fn[k++] = name[j];
+    { const char *b = ".txt"; for (j = 0; b[j]; j++) fn[k++] = b[j]; }
+    fn[k] = 0;
+    make_path(path, fn);
+    log_open_path(path, 1);
+    log_str("CHILD START case=");
+    log_str(name);
+    log_str(" (e2v1)\r\n");
+    log_kv_hex("CHILD tick", GetTickCount());
+    run_case(name);
+    log_str("CHILD END case=");
+    log_str(name);
+    log_str("\r\n");
+    log_close();
+    ExitThread(0);
+}
+
+/* ---------------- ランチャ ---------------- */
+static const char *g_cases[3] = { "e2_main", "e2_lr", "e2_op" };
+
+static void embed_child_log(const char *name) {
+    WCHAR path[300]; char fn[40]; DWORD k = 0, j; HANDLE f;
+    { const char *a = "jze2_"; while (a[k]) { fn[k] = a[k]; k++; } }
+    for (j = 0; name[j]; j++) fn[k++] = name[j];
+    { const char *b = ".txt"; for (j = 0; b[j]; j++) fn[k++] = b[j]; }
+    fn[k] = 0;
+    make_path(path, fn);
+    log_str("----- child log ");
+    log_str(name);
+    log_str(" -----\r\n");
+    f = CreateFileW(path, 0x80000000UL, FILE_SHARE_READ | FILE_SHARE_WRITE,
+                    (void *)0, 3, FILE_ATTRIBUTE_NORMAL, (HANDLE)0);
+    if (f == INVALID_HANDLE_VALUE) { log_str("(child log missing)\r\n"); return; }
+    { char buf[512]; DWORD rd = 0;
+      while (ReadFile(f, buf, 512, &rd, (void *)0) && rd > 0) log_raw(buf, rd); }
+    CloseHandle(f);
+    log_str("----- end child log -----\r\n");
+}
+
+static void launcher(void) {
+    WCHAR exe[260]; DWORD i; WCHAR mainlog[300];
+    make_path(mainlog, "jze2_log.txt");
+    log_open_path(mainlog, 0);
+    log_str("\r\n==== JzProbeE2 v1 START ====\r\n");
+    log_kv_hex("LAUNCH tick", GetTickCount());
+    if (!GetModuleFileNameW((void *)0, exe, 260)) { log_str("LAUNCH GetModuleFileNameW failed\r\n"); }
+    for (i = 0; i < 3; i++) {
+        WCHAR cmd[300]; DWORD k = 0, j; DWORD waitres, exitcode = 0;
+        STARTUPINFOW si; PROCESS_INFORMATION pi;
+        log_str("CASE BEGIN "); log_str(g_cases[i]); log_str("\r\n");
+        log_close();
+        cmd[k++] = '"';
+        for (j = 0; exe[j]; j++) cmd[k++] = exe[j];
+        cmd[k++] = '"'; cmd[k++] = ' ';
+        for (j = 0; g_cases[i][j]; j++) cmd[k++] = (WCHAR)(unsigned char)g_cases[i][j];
+        cmd[k] = 0;
+        mem_zero(&si, sizeof(si)); si.cb = sizeof(si);
+        mem_zero(&pi, sizeof(pi));
+        if (!CreateProcessW(exe, cmd, (void *)0, (void *)0, FALSE, 0, (void *)0, (const WCHAR *)0, &si, &pi)) {
+            log_open_path(mainlog, 0);
+            log_kv_hex("CASE CreateProcessW gle", GetLastError());
+            log_str("CASE END "); log_str(g_cases[i]); log_str(" spawn_failed\r\n");
+            continue;
+        }
+        waitres = WaitForSingleObject(pi.hProcess, 30000);
+        if (waitres == WAIT_TIMEOUT) {
+            TerminateProcess(pi.hProcess, 0xDEAD0001);
+            WaitForSingleObject(pi.hProcess, 5000);
+        }
+        GetExitCodeProcess(pi.hProcess, &exitcode);
+        CloseHandle(pi.hProcess); CloseHandle(pi.hThread);
+        log_open_path(mainlog, 0);
+        if (waitres == WAIT_TIMEOUT) log_str("CASE TIMEOUT (30s), child terminated\r\n");
+        log_str("CASE END "); log_str(g_cases[i]);
+        log_kv_hex(" exit", exitcode);
+        embed_child_log(g_cases[i]);
+    }
+    log_str("==== JzProbeE2 v1 DONE ====\r\n");
+    log_close();
+    ExitThread(0);
+}
+
+/* ---------------- エントリ (pe-link47 --entry ce_entry) ---------------- */
+void ce_entry(void) {
+    LPWSTR cmd = GetCommandLineW();
+    DWORD i = 0; char name[32]; DWORD n = 0;
+    {
+        WCHAR exe[260]; DWORD k = 0, last = 0;
+        if (GetModuleFileNameW((void *)0, exe, 260)) {
+            while (exe[k]) { if (exe[k] == '\\') last = k + 1; k++; }
+            k = 0; while (k < last) { g_dir[k] = exe[k]; k++; }
+            g_dir[k] = 0;
+        }
+    }
+    if (cmd) {
+        if (cmd[i] == '"') { i++; while (cmd[i] && cmd[i] != '"') i++; if (cmd[i] == '"') i++; }
+        else { while (cmd[i] && cmd[i] != ' ' && cmd[i] != '\t') i++; }
+        while (cmd[i] == ' ' || cmd[i] == '\t') i++;
+        while (cmd[i] && cmd[i] != ' ' && cmd[i] != '\t' && n < 31) {
+            name[n++] = (char)(cmd[i] & 0xFF); i++;
+        }
+    }
+    name[n] = 0;
+    if (n > 0) {
+        DWORD t;
+        for (t = 0; t < 3; t++) {
+            const char *c = g_cases[t]; DWORD m = 0; int eq = 1;
+            while (c[m]) { if (name[m] != c[m]) { eq = 0; break; } m++; }
+            if (eq && name[m] == 0) { child_main(name); ExitThread(0); }
+        }
+    }
+    launcher();
+    ExitThread(0);
+}
