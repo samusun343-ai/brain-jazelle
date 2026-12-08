@@ -1,0 +1,636 @@
+Jazelle DBX — ED-AJ2 / PW-AJ2 実装メモ
+
+[ED-AJ2] [PW-AJ2] [ARM926EJ-S] [Windows CE 6]
+
+最終更新: 2026-12-09
+
+このページは、SHARP Brain ED-AJ2 (PW-AJ2) の ARM926EJ-S で Jazelle DBX を利用するための実装仕様をまとめたもの。[* 実測で確定した事項と、公開資料・推定・未確認事項を区別すること。] 他の ARM926EJ-S 個体や OS へ無条件に一般化しない。
+
+[*** まず必要な値]
+table:まず必要な値
+ [* 項目]	[* 値]
+ CPU	ARM926EJ-S / ARMv5TEJ
+ SoC	i.MX28 系 (正確な型番グレードは未確定)
+ OS	Windows CE 6
+ JIDR	`0x64100004`
+ JMCR	`0x20000001`
+ JPR	`0x1200`
+ ハンドラ表	1024 バイト整列
+ ハード実行	136 opcode
+ ハンドラ配送	119 opcode
+ 停止	1 opcode (`0xFF`, impdep2)
+
+[*** 出所タグ]
+table:出所タグ
+ [* タグ]	[* 意味]
+ [公開文書]	ARM ARM、TRM、ARM 技術資料・特許など
+ [公開コミュニティ]	Hackspire、jzvm、libjz など
+ [実測]	ED-AJ2 実機で確認
+ [推定]	根拠はあるが未確定
+
+[*** Jazelle の基本]
+ Jazelle DBX は ARMv5TEJ の第3実行状態。CPSR の J=1 / T=0 で示される。[公開文書]
+ バイトコードはハードウェアが直接実行するか、VM Implementation Table のハンドラへ配送する。正しいハンドラがあれば、機能上は全opcodeを処理できる。[公開文書]
+ Jazelle の実行状態は通常の ARM 汎用レジスタに保持され、専用の Jazelle 状態レジスタ群はない。[公開文書]
+ 対象機の JIDR は `0x64100004`。Implementer=`0x41` (ARM)、SArchMajor=`0` (Jazelle V1)。低位フィールドの926での分割は未確定。[実測]
+
+[** BXJ]
+BXJ (`0xE12FFF2C` は `bxj r12`) が Jazelle への進入命令。
+
+table:BXJ
+ [* 条件]	[* 動作]
+ JE=0	通常の BX と同様に ARM 状態で分岐
+ JE=1, CV=1	Jazelle 状態へ入り、`lr` の指す位置からバイトコード実行
+ JE=1, CV=0	Configuration Invalid (+`0x410`) へ進入。CV はハードウェアが設定
+
+[* バイトコード列のアドレスは BXJ のオペランドではなく `lr` に設定する。] オペランドレジスタは ARM 状態側のフォールバック先。[実測]
+
+[*** CP14 レジスタ]
+アクセス形式: `MRC/MCR p14, 7, Rd, CRn, c0`
+
+table:CP14 レジスタ
+ [* CRn]	[* レジスタ]	[* 用途]
+ c0	JIDR	ID、読取専用
+ c1	JOSCR	OS制御、特権専用。CD/CV
+ c2	JMCR	Jazelle主設定
+ c3	JPR	配列・オブジェクト・静的アクセスの配置
+ c4	JCOTTR	configurable opcode変換表。対象機での実装有無は未確認
+
+[** JIDR (c0)]
+table:JIDR (c0)
+ [* Bits]	[* 名前]	[* 意味]
+ 31:28	Arch	アーキテクチャコード。926は6
+ 27:20	Implementer	設計者。`0x41` = ARM
+ 19:12	SArchMajor	サブアーキテクチャ。0 = Jazelle V1
+ 11:8	SArchMinor	マイナーコード
+ 7	—	RAZ
+ 6	TrTbleFrm	JCOTTR形式
+ 5:0	TrTbleSz	JCOTTRサイズ
+
+対象機の値: `0x64100004`。[実測] ただし低位12ビットの下位分割は926で未確定。[推定]
+
+[** JOSCR (c1)]
+table:JOSCR (c1)
+ [* Bit]	[* 名前]	[* 意味]
+ 0	CD	Configuration Disabled。1ならユーザーモードから設定アクセス禁止
+ 1	CV	Configuration Valid
+
+ 公開資料上、リセット値はCD=0 / CV=0。JOSCRは特権専用。[公開文書]
+ Configuration Invalid (+`0x410`) 進入時にCVは自動的に1になる。JVMからJOSCRを書く必要はない。[公開文書]
+ CVはJMCR=0への復元では消えず、別プロセス・別アプリでも保持される挙動を観測。電源断・リセットでの扱いは未分離。[実測]
+
+[** JMCR (c2)]
+table:JMCR (c2)
+ [* Bit]	[* 名前]	[* 意味]
+ 31	nAR	0=配列操作をハード実行可能、1=全配列操作をハンドラへ
+ 30	FP	0=FP opcodeをハンドラへ、1=可能なものをVFP実行
+ 29	AP	スタック上の配列参照。0=ハンドル、1=ポインタ
+ 28	OP	スタック上のオブジェクト参照。0=ハンドル、1=ポインタ
+ 27	IS	quickフィールド索引幅。0=8bit、1=16bit
+ 26	SP	静的参照。0=ハンドル、1=ポインタ
+ 25:1	—	SBZP。0を書く
+ 0	JE	Jazelle Enable。リセット値0
+
+[* 注意]:
+ APはスタック上の参照表現を決める。配列内部の要素配置はJPR.AROが決める。混同しない。
+ 対象機の固定設定はFP=0。FP=1でのopcode分類は未測定。
+ 対象機はVFPなし。
+
+[** JPR (c3)]
+table:JPR (c3)
+ [* Bits]	[* 名前]	[* 意味]
+ 31:22	—	SBZP
+ 21:17	BSH	配列記述子内の要素数フィールドのビット位置
+ 16:12	sADO	配列参照から長さ記述子までの符号付きワードオフセット
+ 11:8	ARO	配列参照から要素データまたはデータポインタまでのワードオフセット
+ 7:4	STO	静的参照から静的実体までのワードオフセット
+ 3:0	ODO	オブジェクトデータ基底からフィールドまでのワードオフセット
+
+[** 対象機の固定設定]
+table:対象機の固定設定
+ [* レジスタ]	[* 値]	[* 復号]
+ JMCR	`0x20000001`	JE=1、AP=1、FP=0、nAR=0、他0
+ JPR	`0x1200`	ARO=2、sADO=+1、BSH/STO/ODO=0
+
+この設定は、配列参照を直接ポインタとして扱い、長さを参照先+1ワード、要素データを+2ワードから配置する想定。
+
+[* 再測定で確定したのは iaload のみ]:
+ 長さは配列参照+1ワードから読む。
+ 要素データは+2ワードから始まる。
+ arraylength、他のロード/ストアopcodeへの適用は未確認。
+
+[** ユーザーモードのアクセス]
+table:ユーザーモードのアクセス
+ [* 操作]	[* CD=0]	[* CD=1]
+ JIDR読取り	成功	未定義命令例外
+ JMCR/JPR等の読取り	未定義命令例外	未定義命令例外
+ JOSCR書込み	未定義命令例外	未定義命令例外
+ JMCR/JPR等の書込み	成功	未定義命令例外
+
+これはCortex-A9/A5 TRMに基づくアクセスモデル。[公開文書] 対象機で再測定したのはJIDR読取りとJMCR/JPR書込み。JMCR/JPR/JOSCRの読取り、およびJOSCR書込みは未測定。設定値はメモリ上にシャドウ保持し、JIDR以外の設定レジスタを読まない。
+
+[*** Jazelle レジスタ規約]
+table:Jazelle レジスタ規約
+ [* レジスタ]	[* 役割]
+ r0–r3	オペランドスタック上位最大4ワードのキャッシュ
+ r4	ローカル変数0の写し
+ r5	ハンドラ表基底(bits31:10) + スタックキャッシュ管理情報
+ r6	Javaスタックポインタ (上方向へ伸びる)
+ r7	ローカル変数領域ポインタ
+ r8	用途未確定。依存しないこと
+ r9–r11	JVM自由領域
+ lr/r14	次のバイトコード位置 (Java PC相当)
+
+[* r5の公開コミュニティ規約]:
+ bits`[31:10]` = ハンドラ表基底。表は1024バイト整列。
+ bits`[1:0]` = r0–r3のどれがスタック最上位か。
+ bits`[4:2]` = レジスタ内のスタックワード数。
+ bit5、bits`[9:6]`は進入時クリア領域 (bit5はバイトコード読取り前のアボート時を除く)。
+
+[* 実測]:
+ ireturn進入時 r5=表基底。
+ +`0x400` / +`0x404` 進入時 r5=表基底+9。下位ビットの詳細は未確定。
+ r8は再測定対象外。ハードウェアが書くかも含め未確認。
+
+[*** ハンドラ表]
+ VM Implementation Tableは1024バイト整列。
+ 先頭256エントリ (+`0x000`〜+`0x3FC`) はopcode別ハンドラ。各エントリは[* 分岐命令ではなくハンドラのアドレス]を格納する。
+ +`0x400`以降に専用エントリ8スロット。全256 opcodeスロットを埋めること。ハード実行opcodeでも空欄にしない。
+
+table:ハンドラ表
+ [* Offset]	[* 用途]	[* 状態]
+ +`0x400`	Null pointer exception	ialoadのnull参照で進入を実測。ほかのopcodeは未測定
+ +`0x404`	Array bounds exception	ialoadの範囲外で進入を実測
+ +`0x408`	不明	未確定。ゼロ除算時の配送先も未測定
+ +`0x40C`	不明	JE=0説は成立しない。Jazelle-Disabled例外経路の可能性は残る
+ +`0x410`	Configuration Invalid	CV=0で進入。CV自動設定後にBXJ再試行
+ +`0x414`	命令途中のプリフェッチアボート	公開資料上の割当て。本機での発火未確認
+ +`0x418`	不明	未確定
+ +`0x41C`	不明	未確定
+
+用途不明の専用エントリにも安全なスタブを置く。
+
+[** ハンドラ進入時の状態]
+ ireturn終端ではオペランドスタックがメモリへフラッシュされ、戻り値を`[r6-4]`またはr0から回収できた。[実測]
+ +`0x400` / +`0x404`ではメモリスタックにオペランドが現れず、レジスタスタック側に残る観測。メモリスタック像を前提にしない。[実測]
+ 通常のopcodeハンドラ進入時のフラッシュ状態は再測定で網羅していない。
+ Configuration InvalidではCV自動設定後にBXJを再試行する。
+ 旧ラインの境界採取では通常ハンドラ・専用エントリの詳細状態を記録したが、再測定未確認の情報として扱う。
+
+[*** 有効化手順]
+ 1. ユーザーモードでJIDRを読み、Implementer=`0x41` / SArchMajor=`0`を確認。
+ 2. 1024バイト整列したハンドラ表を作成。256 opcode分と専用エントリにスタブを配置し、各エントリへ[* スタブのアドレス]を書く。
+ 3. `MCR p14, 7, Rd, c3, c0`でJPR=`0x1200`を書き込む。
+ 4. `MCR p14, 7, Rd, c2, c0`でJMCR=`0x20000001`を書き込む。
+ 5. r5/r6/r7/r4を規約どおり設定。`lr`にバイトコード列のアドレス、BXJオペランドにARM側フォールバック先を設定してBXJ。
+ 6. 初回は+`0x410`へ進入。CV自動設定後、ハンドラからBXJを再試行する。
+ 7. 終了時はJMCR=0、JPR=0へ復元する運用。CVはこの復元では消えない。
+
+[* 前提]:
+ 単一プロセス・固定設定で使う。Jazelleを知らないOSはJazelle状態を文脈保存しない。
+ バイトコード、スタック、ローカル変数、参照先オブジェクトはコミット済みメモリに置く。
+ JIDR以外の設定レジスタを読まない。JOSCRには触らない。
+ 書込み順序はJPR→JMCR。逆順は未測定。
+
+[*** バイトコード分類]
+対象設定: JMCR=`0x20000001` / JPR=`0x1200` / JIDR=`0x64100004`。
+
+table:バイトコード分類
+ [* 分類]	[* 件数]
+ ハード実行	136
+ ハンドラ配送	119
+ 停止	1
+ 合計	256
+
+ 119件は全て自身のopcode番号と同じエントリへ配送された。
+ `0xFE` impdep1は自身のエントリ254へハンドラ配送。
+ `0xFF` impdep2はBXJ後に復帰もハンドラ配送もなく停止。4回再現。HW opcodeを前置しても同じ。停止は子プロセス局所だが、その子はTerminateProcessでも終了しなかった。機序は未確定。
+ この分類はFP=0のみ。FP=1は未測定。
+ 公称ハード実行数は資料により134/138/140。実測136との差の帰属は未確定。
+
+[** 分類の傾向]
+ 定数・単純移動は概ねハード実行。例外: dconst_1、ldc/ldc_w/ldc2_wはハンドラ。fnegはハード、dnegはハンドラ。
+ 整数・long: 加減乗はハード。intシフトはハード、longシフトはハンドラ。int/long除算・剰余はハンドラ (ゼロ以外の除数で測定)。
+ FP: 定数・ロード/ストア・fnegはハード。四則・剰余・比較・FPを含む型変換はハンドラ。
+ 整数のみの型変換 (i2l/l2i/i2b/i2c/i2s) とlcmpはハード。
+ 配列ロード/ストア・arraylengthはハード。aastoreのみハンドラ。配列確保はハンドラ。
+ getstatic/putstatic/getfield/putfield、invoke系、new、checkcast/instanceof、monitorenter/monitorexitはハンドラ。
+ goto/jsrはハード。goto_w/jsr_w、switch、wideはハンドラ。
+ return系とathrowはハンドラ。
+ `0xCB–0xFD`はconfigurable opcode領域。対象機では変換表未設定で51件全て自身の番号のハンドラへ配送。Jazelle固有の割当て表ではない。
+
+[** null・境界条件]
+ ialoadのnullは+`0x400`、範囲外は+`0x404`へ進入。
+ ハンドラ系opcodeのnull条件は未測定。
+ 配列参照先が実際に配列オブジェクトかどうかの型検査は行われず、JPRのレイアウトどおりに読み取る。配列参照の保証はJVM側の責任。
+ 負の配列長の扱いは未測定。
+
+[** 全256 opcodeの個別分類]
+根拠欄の`path1`=ハード実行、`path3`=自身のopcodeエントリへ配送、`path6`=専用+`0x400`、`path7`=専用+`0x404`。D/D2a/D2bは素のバイトコード測定、E1は例外条件測定、MはJVM文脈測定。
+
+table:全256 opcodeの個別分類
+ [* op]	[* 名称]	[* 分類]	[* 根拠 (テスト別 path)]
+ 0x00	nop	ハード実行	D:nop=path1
+ 0x01	aconst_null	ハード実行	D:aconst_null=path1
+ 0x02	iconst_m1	ハード実行	D:iconst_m1=path1
+ 0x03	iconst_0	ハード実行	D:iconst_0=path1
+ 0x04	iconst_1	ハード実行	D:iconst_1=path1
+ 0x05	iconst_2	ハード実行	D:iconst_2=path1
+ 0x06	iconst_3	ハード実行	D:iconst_3=path1
+ 0x07	iconst_4	ハード実行	D:iconst_4=path1
+ 0x08	iconst_5	ハード実行	D:iconst_5=path1
+ 0x09	lconst_0	ハード実行	D:lconst_0=path1
+ 0x0A	lconst_1	ハード実行	D:lconst_1=path1
+ 0x0B	fconst_0	ハード実行	D:fconst_0=path1
+ 0x0C	fconst_1	ハード実行	D:fconst_1=path1
+ 0x0D	fconst_2	ハード実行	D:fconst_2=path1
+ 0x0E	dconst_0	ハード実行	D:dconst_0=path1
+ 0x0F	dconst_1	ハンドラ	D:dconst_1=path3
+ 0x10	bipush	ハード実行	D:bipush=path1
+ 0x11	sipush	ハード実行	D:sipush=path1
+ 0x12	ldc	ハンドラ	`D2a:ldc#x=path3`
+ 0x13	ldc_w	ハンドラ	`D2a:ldc_w#x=path3`
+ 0x14	ldc2_w	ハンドラ	M:t_ldc2w raw=2 pc=0 (JVM文脈測定 §19.8、ケース PASS)
+ 0x15	iload	ハード実行	D:iload=path1
+ 0x16	lload	ハード実行	D:lload=path1
+ 0x17	fload	ハード実行	D:fload=path1
+ 0x18	dload	ハード実行	D:dload=path1
+ 0x19	aload	ハード実行	D:aload=path1
+ 0x1A	iload_0	ハード実行	D:iload_0=path1
+ 0x1B	iload_1	ハード実行	D:iload_1=path1
+ 0x1C	iload_2	ハード実行	D:iload_2=path1
+ 0x1D	iload_3	ハード実行	D:iload_3=path1
+ 0x1E	lload_0	ハード実行	D:lload_0=path1
+ 0x1F	lload_1	ハード実行	D:lload_1=path1
+ 0x20	lload_2	ハード実行	D:lload_2=path1
+ 0x21	lload_3	ハード実行	D:lload_3=path1
+ 0x22	fload_0	ハード実行	D:fload_0=path1
+ 0x23	fload_1	ハード実行	D:fload_1=path1
+ 0x24	fload_2	ハード実行	D:fload_2=path1
+ 0x25	fload_3	ハード実行	D:fload_3=path1
+ 0x26	dload_0	ハード実行	D:dload_0=path1
+ 0x27	dload_1	ハード実行	D:dload_1=path1
+ 0x28	dload_2	ハード実行	D:dload_2=path1
+ 0x29	dload_3	ハード実行	D:dload_3=path1
+ 0x2A	aload_0	ハード実行	D:aload_0=path1
+ 0x2B	aload_1	ハード実行	D:aload_1=path1
+ 0x2C	aload_2	ハード実行	D:aload_2=path1
+ 0x2D	aload_3	ハード実行	D:aload_3=path1
+ 0x2E	iaload	ハード実行 (例外条件で専用エントリ)	注記1参照
+ 0x2F	laload	ハード実行	D2b:laload=path1
+ 0x30	faload	ハード実行	D2b:faload=path1
+ 0x31	daload	ハード実行	D2b:daload=path1
+ 0x32	aaload	ハード実行	D2b:aaload=path1
+ 0x33	baload	ハード実行 (例外条件で専用エントリ)	注記2参照
+ 0x34	caload	ハード実行	D2b:caload=path1
+ 0x35	saload	ハード実行	D2b:saload=path1
+ 0x36	istore	ハード実行	D:istore=path1
+ 0x37	lstore	ハード実行	D:lstore=path1
+ 0x38	fstore	ハード実行	D:fstore=path1
+ 0x39	dstore	ハード実行	D:dstore=path1
+ 0x3A	astore	ハード実行	D:astore=path1
+ 0x3B	istore_0	ハード実行	D:istore_0=path1
+ 0x3C	istore_1	ハード実行	D:istore_1=path1
+ 0x3D	istore_2	ハード実行	D:istore_2=path1
+ 0x3E	istore_3	ハード実行	D:istore_3=path1
+ 0x3F	lstore_0	ハード実行	D:lstore_0=path1
+ 0x40	lstore_1	ハード実行	D:lstore_1=path1
+ 0x41	lstore_2	ハード実行	D:lstore_2=path1
+ 0x42	lstore_3	ハード実行	D:lstore_3=path1
+ 0x43	fstore_0	ハード実行	D:fstore_0=path1
+ 0x44	fstore_1	ハード実行	D:fstore_1=path1
+ 0x45	fstore_2	ハード実行	D:fstore_2=path1
+ 0x46	fstore_3	ハード実行	D:fstore_3=path1
+ 0x47	dstore_0	ハード実行	D:dstore_0=path1
+ 0x48	dstore_1	ハード実行	D:dstore_1=path1
+ 0x49	dstore_2	ハード実行	D:dstore_2=path1
+ 0x4A	dstore_3	ハード実行	D:dstore_3=path1
+ 0x4B	astore_0	ハード実行	D:astore_0=path1
+ 0x4C	astore_1	ハード実行	D:astore_1=path1
+ 0x4D	astore_2	ハード実行	D:astore_2=path1
+ 0x4E	astore_3	ハード実行	D:astore_3=path1
+ 0x4F	iastore	ハード実行 (例外条件で専用エントリ)	D2b:iastore=path1, `D2b:iastore#oob=path7`; 範囲外時 +0x404 へ入ることを実測
+ 0x50	lastore	ハード実行	D2b:lastore=path1
+ 0x51	fastore	ハード実行	D2b:fastore=path1
+ 0x52	dastore	ハード実行	D2b:dastore=path1
+ 0x53	aastore	ハンドラ	D2b:aastore=path3, `D2b:aastore#badtype=path3`
+ 0x54	bastore	ハード実行	D2b:bastore=path1
+ 0x55	castore	ハード実行	D2b:castore=path1
+ 0x56	sastore	ハード実行	D2b:sastore=path1
+ 0x57	pop	ハード実行	D2a:pop=path1
+ 0x58	pop2	ハード実行	D2a:pop2=path1
+ 0x59	dup	ハード実行	D2a:dup=path1
+ 0x5A	dup_x1	ハード実行	D2a:dup_x1=path1
+ 0x5B	dup_x2	ハード実行	D2a:dup_x2=path1
+ 0x5C	dup2	ハード実行	D2a:dup2=path1
+ 0x5D	dup2_x1	ハード実行	D2a:dup2_x1=path1
+ 0x5E	dup2_x2	ハード実行	D2a:dup2_x2=path1
+ 0x5F	swap	ハード実行	D2a:swap=path1
+ 0x60	iadd	ハード実行	D2a:iadd=path1
+ 0x61	ladd	ハード実行	D2a:ladd=path1
+ 0x62	fadd	ハンドラ	D2a:fadd=path3
+ 0x63	dadd	ハンドラ	D2a:dadd=path3
+ 0x64	isub	ハード実行	D2a:isub=path1
+ 0x65	lsub	ハード実行	D2a:lsub=path1
+ 0x66	fsub	ハンドラ	D2a:fsub=path3
+ 0x67	dsub	ハンドラ	D2a:dsub=path3
+ 0x68	imul	ハード実行	D2a:imul=path1
+ 0x69	lmul	ハード実行	D2a:lmul=path1
+ 0x6A	fmul	ハンドラ	D2a:fmul=path3
+ 0x6B	dmul	ハンドラ	D2a:dmul=path3
+ 0x6C	idiv	ハンドラ	D2a:idiv=path3, `D2a:idiv#zero=path3`
+ 0x6D	ldiv	ハンドラ	D2a:ldiv=path3, `D2a:ldiv#zero=path3`
+ 0x6E	fdiv	ハンドラ	D2a:fdiv=path3
+ 0x6F	ddiv	ハンドラ	D2a:ddiv=path3
+ 0x70	irem	ハンドラ	D2a:irem=path3, `D2a:irem#zero=path3`
+ 0x71	lrem	ハンドラ	D2a:lrem=path3
+ 0x72	frem	ハンドラ	D2a:frem=path3
+ 0x73	drem	ハンドラ	D2a:drem=path3
+ 0x74	ineg	ハード実行	D2a:ineg=path1
+ 0x75	lneg	ハード実行	D2a:lneg=path1
+ 0x76	fneg	ハード実行	D2a:fneg=path1
+ 0x77	dneg	ハンドラ	D2a:dneg=path3
+ 0x78	ishl	ハード実行	D2a:ishl=path1
+ 0x79	lshl	ハンドラ	D2a:lshl=path3
+ 0x7A	ishr	ハード実行	D2a:ishr=path1
+ 0x7B	lshr	ハンドラ	D2a:lshr=path3
+ 0x7C	iushr	ハード実行	D2a:iushr=path1
+ 0x7D	lushr	ハンドラ	D2a:lushr=path3
+ 0x7E	iand	ハード実行	D2a:iand=path1
+ 0x7F	land	ハード実行	D2a:land=path1
+ 0x80	ior	ハード実行	D2a:ior=path1
+ 0x81	lor	ハード実行	D2a:lor=path1
+ 0x82	ixor	ハード実行	D2a:ixor=path1
+ 0x83	lxor	ハード実行	D2a:lxor=path1
+ 0x84	iinc	ハード実行	D2a:iinc=path1
+ 0x85	i2l	ハード実行	D2a:i2l=path1
+ 0x86	i2f	ハンドラ	D2a:i2f=path3
+ 0x87	i2d	ハンドラ	D2a:i2d=path3
+ 0x88	l2i	ハード実行	D2a:l2i=path1
+ 0x89	l2f	ハンドラ	D2a:l2f=path3
+ 0x8A	l2d	ハンドラ	D2a:l2d=path3
+ 0x8B	f2i	ハンドラ	D2a:f2i=path3
+ 0x8C	f2l	ハンドラ	D2a:f2l=path3
+ 0x8D	f2d	ハンドラ	D2a:f2d=path3
+ 0x8E	d2i	ハンドラ	D2a:d2i=path3
+ 0x8F	d2l	ハンドラ	D2a:d2l=path3
+ 0x90	d2f	ハンドラ	D2a:d2f=path3
+ 0x91	i2b	ハード実行	D2a:i2b=path1
+ 0x92	i2c	ハード実行	D2a:i2c=path1
+ 0x93	i2s	ハード実行	D2a:i2s=path1
+ 0x94	lcmp	ハード実行	D2a:lcmp=path1
+ 0x95	fcmpl	ハンドラ	D2a:fcmpl=path3
+ 0x96	fcmpg	ハンドラ	D2a:fcmpg=path3
+ 0x97	dcmpl	ハンドラ	D2a:dcmpl=path3
+ 0x98	dcmpg	ハンドラ	D2a:dcmpg=path3
+ 0x99	ifeq	ハード実行	D2a:ifeq=t=path1, D2a:ifeq=n=path1
+ 0x9A	ifne	ハード実行	D2a:ifne=t=path1, D2a:ifne=n=path1
+ 0x9B	iflt	ハード実行	D2a:iflt=t=path1, D2a:iflt=n=path1
+ 0x9C	ifge	ハード実行	D2a:ifge=t=path1, D2a:ifge=n=path1
+ 0x9D	ifgt	ハード実行	D2a:ifgt=t=path1, D2a:ifgt=n=path1
+ 0x9E	ifle	ハード実行	D2a:ifle=t=path1, D2a:ifle=n=path1
+ 0x9F	if_icmpeq	ハード実行	D2a:if_icmpeq=t=path1, D2a:if_icmpeq=n=path1
+ 0xA0	if_icmpne	ハード実行	D2a:if_icmpne=t=path1, D2a:if_icmpne=n=path1
+ 0xA1	if_icmplt	ハード実行	D2a:if_icmplt=t=path1, D2a:if_icmplt=n=path1
+ 0xA2	if_icmpge	ハード実行	D2a:if_icmpge=t=path1, D2a:if_icmpge=n=path1
+ 0xA3	if_icmpgt	ハード実行	D2a:if_icmpgt=t=path1, D2a:if_icmpgt=n=path1
+ 0xA4	if_icmple	ハード実行	D2a:if_icmple=t=path1, D2a:if_icmple=n=path1
+ 0xA5	if_acmpeq	ハード実行	D2a:if_acmpeq=t=path1, D2a:if_acmpeq=n=path1
+ 0xA6	if_acmpne	ハード実行	D2a:if_acmpne=t=path1, D2a:if_acmpne=n=path1
+ 0xA7	goto	ハード実行	D2a:goto=path1
+ 0xA8	jsr	ハード実行	D2a:jsr+ret=path1
+ 0xA9	ret	ハード実行	jsr+ret ペアが path=1 で完走し戻りアドレス/値が正しいため、ペア内でハード実行されたと判定
+ 0xAA	tableswitch	ハンドラ	D2a:tableswitch=hit=path3, D2a:tableswitch=default=path3
+ 0xAB	lookupswitch	ハンドラ	D2a:lookupswitch=hit=path3, D2a:lookupswitch=default=path3
+ 0xAC	ireturn	ハンドラ (自身のエントリ)	単独実行で ireturn 自身のエントリが path=1 で捕捉 (lroff=0)
+ 0xAD	lreturn	ハンドラ	D2a:lreturn=path3
+ 0xAE	freturn	ハンドラ	D2a:freturn=path3
+ 0xAF	dreturn	ハンドラ	D2a:dreturn=path3
+ 0xB0	areturn	ハンドラ	D2a:areturn=path3
+ 0xB1	return	ハンドラ	D2a:return=path3
+ 0xB2	getstatic	ハンドラ	M:t_getstatic raw=2 pc=0 (JVM文脈測定 §19.8、ケース PASS)
+ 0xB3	putstatic	ハンドラ	M:t_putstatic raw=2 pc=1 (JVM文脈測定 §19.8、ケース PASS)
+ 0xB4	getfield	ハンドラ	M:t_getfield/t_getfieldL raw=2 pc=1 (JVM文脈測定 §19.8、ケース PASS)
+ 0xB5	putfield	ハンドラ	M:t_putfield raw=2 pc=2 (JVM文脈測定 §19.8、ケース PASS)
+ 0xB6	invokevirtual	ハンドラ	M:t_invokevirtual raw=2 pc=2 (JVM文脈測定 §19.8、ケース PASS)
+ 0xB7	invokespecial	ハンドラ	M:<init> raw=2 pc=1 / t_special raw=2 pc=2 (JVM文脈測定 §19.8、ケース PASS)
+ 0xB8	invokestatic	ハンドラ	M:t_invokestatic raw=2 pc=1 (JVM文脈測定 §19.8、ケース PASS)
+ 0xB9	invokeinterface	ハンドラ	M:t_invokeinterface raw=2 pc=2 (JVM文脈測定 §19.8、ケース PASS)
+ 0xBA	invokedynamic	ハンドラ	M:t_indy raw=2 pc=0 (JVM文脈測定 §19.8、ケース PASS)
+ 0xBB	new	ハンドラ	M:t_new raw=2 pc=0 (JVM文脈測定 §19.8、ケース PASS)
+ 0xBC	newarray	ハンドラ	`D2a:newarray#x=path3`
+ 0xBD	anewarray	ハンドラ	M:t_anewarray raw=2 pc=1 (JVM文脈測定 §19.8、ケース PASS)
+ 0xBE	arraylength	ハード実行 (例外条件で専用エントリ)	D2b:arraylength=path1, `D2b:arraylength#null=path6`; null 時 +0x400 へ入ることを実測
+ 0xBF	athrow	ハンドラ	E1:athrow=path3 (eoff=764)。偽例外オブジェクト (bigbuf アンカー) での実測
+ 0xC0	checkcast	ハンドラ	M:t_checkcast raw=2 pc=1 (JVM文脈測定 §19.9、ケース PASS。null ケースも自前ハンドラで +0x400 帰属なし)
+ 0xC1	instanceof	ハンドラ	M:t_instanceof raw=2 pc=1 (JVM文脈測定 §19.9、ケース PASS。null ケースも自前ハンドラで +0x400 帰属なし)
+ 0xC2	monitorenter	ハンドラ	注記3参照
+ 0xC3	monitorexit	ハンドラ	M:t_monitorexit raw=2 pc=1 (JVM文脈測定 §19.9、ケース PASS)
+ 0xC4	wide	ハンドラ	D2a:wide_iload=path3, D2a:wide_iinc=path3
+ 0xC5	multianewarray	ハンドラ	M:t_multianewarray raw=2 pc=2 (JVM文脈測定 §19.9、ケース PASS)
+ 0xC6	ifnull	ハード実行	D2a:ifnull=t=path1, D2a:ifnull=n=path1
+ 0xC7	ifnonnull	ハード実行	D2a:ifnonnull=t=path1, D2a:ifnonnull=n=path1
+ 0xC8	goto_w	ハンドラ	D2a:goto_w=path3
+ 0xC9	jsr_w	ハンドラ	D2a:jsr_w+ret=path3
+ 0xCA	breakpoint	ハンドラ	D2a:breakpoint=path3
+ 0xCB	(設定可能)	ハンドラ	D2a:undef_cb=path3
+ 0xCC	(設定可能)	ハンドラ	D2a:undef_cc=path3
+ 0xCD	(設定可能)	ハンドラ	D2a:undef_cd=path3
+ 0xCE	(設定可能)	ハンドラ	D2a:undef_ce=path3
+ 0xCF	(設定可能)	ハンドラ	D2a:undef_cf=path3
+ 0xD0	(設定可能)	ハンドラ	D2a:undef_d0=path3
+ 0xD1	(設定可能)	ハンドラ	D2a:undef_d1=path3
+ 0xD2	(設定可能)	ハンドラ	D2a:undef_d2=path3
+ 0xD3	(設定可能)	ハンドラ	D2a:undef_d3=path3
+ 0xD4	(設定可能)	ハンドラ	D2a:undef_d4=path3
+ 0xD5	(設定可能)	ハンドラ	D2a:undef_d5=path3
+ 0xD6	(設定可能)	ハンドラ	D2a:undef_d6=path3
+ 0xD7	(設定可能)	ハンドラ	D2a:undef_d7=path3
+ 0xD8	(設定可能)	ハンドラ	D2a:undef_d8=path3
+ 0xD9	(設定可能)	ハンドラ	D2a:undef_d9=path3
+ 0xDA	(設定可能)	ハンドラ	D2a:undef_da=path3
+ 0xDB	(設定可能)	ハンドラ	D2a:undef_db=path3
+ 0xDC	(設定可能)	ハンドラ	D2a:undef_dc=path3
+ 0xDD	(設定可能)	ハンドラ	D2a:undef_dd=path3
+ 0xDE	(設定可能)	ハンドラ	D2a:undef_de=path3
+ 0xDF	(設定可能)	ハンドラ	D2a:undef_df=path3
+ 0xE0	(設定可能)	ハンドラ	D2a:undef_e0=path3
+ 0xE1	(設定可能)	ハンドラ	D2a:undef_e1=path3
+ 0xE2	(設定可能)	ハンドラ	D2a:undef_e2=path3
+ 0xE3	(設定可能)	ハンドラ	D2a:undef_e3=path3
+ 0xE4	(設定可能)	ハンドラ	D2a:undef_e4=path3
+ 0xE5	(設定可能)	ハンドラ	D2a:undef_e5=path3
+ 0xE6	(設定可能)	ハンドラ	D2a:undef_e6=path3
+ 0xE7	(設定可能)	ハンドラ	D2a:undef_e7=path3
+ 0xE8	(設定可能)	ハンドラ	D2a:undef_e8=path3
+ 0xE9	(設定可能)	ハンドラ	D2a:undef_e9=path3
+ 0xEA	(設定可能)	ハンドラ	D2a:undef_ea=path3
+ 0xEB	(設定可能)	ハンドラ	D2a:undef_eb=path3
+ 0xEC	(設定可能)	ハンドラ	D2a:undef_ec=path3
+ 0xED	(設定可能)	ハンドラ	D2a:undef_ed=path3
+ 0xEE	(設定可能)	ハンドラ	D2a:undef_ee=path3
+ 0xEF	(設定可能)	ハンドラ	D2a:undef_ef=path3
+ 0xF0	(設定可能)	ハンドラ	D2a:undef_f0=path3
+ 0xF1	(設定可能)	ハンドラ	D2a:undef_f1=path3
+ 0xF2	(設定可能)	ハンドラ	D2a:undef_f2=path3
+ 0xF3	(設定可能)	ハンドラ	D2a:undef_f3=path3
+ 0xF4	(設定可能)	ハンドラ	D2a:undef_f4=path3
+ 0xF5	(設定可能)	ハンドラ	D2a:undef_f5=path3
+ 0xF6	(設定可能)	ハンドラ	D2a:undef_f6=path3
+ 0xF7	(設定可能)	ハンドラ	D2a:undef_f7=path3
+ 0xF8	(設定可能)	ハンドラ	D2a:undef_f8=path3
+ 0xF9	(設定可能)	ハンドラ	D2a:undef_f9=path3
+ 0xFA	(設定可能)	ハンドラ	D2a:undef_fa=path3
+ 0xFB	(設定可能)	ハンドラ	D2a:undef_fb=path3
+ 0xFC	(設定可能)	ハンドラ	D2a:undef_fc=path3
+ 0xFD	(設定可能)	ハンドラ	D2a:undef_fd=path3
+ 0xFE	impdep1	ハンドラ	注記4参照
+ 0xFF	impdep2	停止	注記5参照
+
+[** 個別分類の注記 (長い根拠)]
+ 注記1: 0x2E iaload
+  D2b:iaload=path1, `D2b:iaload#null=path6`, `D2b:iaload#oob=path7`; null 時 +0x400、範囲外時 +0x404 へ入ることを実測
+ 注記2: 0x33 baload
+  D2b:baload=path1, `D2b:baload#sx=path1`, `D2b:baload#null=path6`; null 時 +0x400 へ入ることを実測
+ 注記3: 0xC2 monitorenter
+  M:t_monitorenter raw=2 pc=1 (JVM文脈測定 §19.9、ケース PASS。null ケースも自前ハンドラで +0x400 帰属なし)
+ 注記4: 0xFE impdep1
+  U1R: `impdep1#empty/#stk2/#seq/#mid/#branch` の全5形状が path3 (eoff=1016、自身のエントリ) [実測]（2026-12-04）
+ 注記5: 0xFF impdep2
+  BXJ 進入後に復帰もハンドラ配送もなく停止 (4回再現: 全域スイープ v2.2 / v2.3 [実測]（2026-12-08）、モニタースレッド付き専用プローブ JzFF [実測]（2026-12-09）)。HW バイトコード (iconst_0..3) を前置しても同一に停止 [実測]（2026-12-09、JzFF）。停止は子プロセス局所に留まり、停止した子プロセスは TerminateProcess でも終了しなかった [実測]（2026-12-09、JzFF）。旧ラインの U1R / I2E でもデバイス級ハングで path が得られなかった記録があり、挙動は一致する。機序は未確定 (§8)
+
+[*** 7. プラットフォーム制約 (ED-AJ2 + WinCE 6)]
+本節は「ARM926EJ-S 一般の仕様」ではなく、[* ED-AJ2 個体とその WinCE 6 ビルドでの確定事項] である。他個体・他 OS へそのまま一般化してはならない。
+
+[*** プラットフォーム制約・例外処理]
+ 設定レジスタ読取りの実害は再測定で未確認。JIDR以外を読まない運用を維持する。
+ 未処理例外は既定JITデバッガ経路でプロセス停止・再起動につながる場合がある。
+ BER (Brain Exception Reporter) をJITデバッガとして登録すると、例外コード・PC・全レジスタをログへ記録してからフォルトしたプロセスを終了できる。`IOCTL_KLIB_SETJITDBGRPATH`で `\Windows\BERDebugger.exe` を登録する。BERは例外詳細情報やメモリダンプ、CP14レジスタまでは記録しない。JITデバッガパスはシステムで1つだけで、再起動を越えて維持されない。
+ Jazelle由来のフォルトもBERで捕捉できた。ハンドラ表へ分岐命令を書いた誤構成では`0xC0000005`として記録。
+ Jazelle状態でのデータアボートの扱いは再測定未実施。
+
+[*** 未確定事項]
+以下は未確定である。未確認事項を確定仕様として実装しない。
+
+ [* 専用エントリ +0x408 の用途]
+  状態: 未解明
+  未確定の理由:
+   あらゆる測定条件 (算術例外条件を含む) で発火せず、全資料 (ARM 文書・特許・Hackspire・jzvm) でも無名であり、発火条件を意図的に作る手段が無い [実測]（§15.2 (a)）[公開コミュニティ]（§9.5）。
+   JzProbeU1R の群C 18件 (および記録スタブを武装して通過した全54件) でも発火しなかったが、これは不発火の累計が増えただけであり用途の否定ではない [実測]（2026-12-04）
+ [* 専用エントリ +0x40C の用途]
+  状態: 未解明
+  未確定の理由:
+   「JE=0 で BXJ」説は棄却済み (§4.2)。
+   Cortex-A9 TRM が示す CPSR J ビット経由の Jazelle-Disabled 例外という別経路の可能性は残るが [公開文書]、本プラットフォームのユーザモードでは J ビットを立てる手段がなく、切り分け不能である
+ [* 専用エントリ +0x414 の本プラットフォームでの発火条件]
+  状態: 未確定
+  未確定の理由:
+   割当て (プリフェッチアボート) は [公開コミュニティ] によるもので、機構自体は ARM 特許が裏付ける (可変長バイトコードのオペランドバイトがページ境界を跨いでプリフェッチアボートすると、ハードウェアはアボートを抑制し専用ハンドラで当該バイトコードをエミュレーションする) [公開文書]（US7089539B2 FIG.12–16）。
+   ただし本プラットフォームでの発火は未確認であり、ページ配置を制御する手段が無く、Jazelle 状態でのアボートは回復不能 class のため、誘発して確かめる設計が取りにくい。
+   JzProbeU1R の群C でも発火しなかった [実測]（2026-12-04）
+ [* 専用エントリ +0x418 / +0x41C の用途]
+  状態: 未解明
+  未確定の理由:
+   スロットの存在は libjz の設計が示唆するのみで、用途を示す資料が無く、記録スタブを武装しても発火しなかった [実測]（§13.1）。
+   JzProbeU1R (群C 18件・全54件) でも発火しなかった [実測]（2026-12-04）
+ [* r8 の役割]
+  状態: 未確定
+  未確定の理由:
+   再測定では r8 は測定対象にしておらず、ハードウェアが r8 を書くかどうかも含めて未確認である (§3)。
+   定数プール基底説は Maemo コミュニティの要約が主張するに留まり、Hackspire 自身も「未確認」としている [公開コミュニティ]（§9.5）。
+   r8 に有効な定数プール様ポインタを置いても 0xCB の分類 (ハンドラ) は変わらなかったという記録（旧ライン JzProbeU1R）は変換表未設定の下での結果であり、定数プール基底説の反証ではない
+ [* impdep2 (0xFF) の停止の機序]
+  状態: 未確定
+  未確定の理由:
+   分類としては「BXJ 進入後に復帰もハンドラ配送もなく停止」で決着し §6 へ移した (4回再現: 再測定 2026-12-08 の全域スイープ v2.2 / v2.3 で2回、2026-12-09 の JzFF で2回。旧ラインの U1R / I2E でもデバイス級ハングで path が得られなかった記録があり挙動は一致する)。
+   HW バイトコード (iconst_0..3) を前置しても同一に停止し [実測]（2026-12-09、JzFF）、停止は子プロセス局所に留まることと、停止した子プロセスが TerminateProcess でも終了しないことも確認した [実測]（2026-12-09、JzFF）。
+   ただし BXJ の中で無限ループしているのか、CPU がストールしているのか、その他の状態なのかは残された記録からは読み取れず、機序は未確定である。
+   未確定の内訳として: (a) モニタースレッド付きの専用プローブ (JzFF) でも PC / PSR は取得できなかった。
+   捕捉の発動条件 (進入段階を示す変数のポーリング) が 0xFF では成立せず、捕捉機構 (SuspendThread / GetThreadContext) そのものは未検証のままである。
+   (b) 進入中を示すはずの段階変数が、正常復帰の経路を経ずに「復帰済み」の値へ遷移する現象が観測された (書き込み主体は未確定)。
+   ARM 特許は impdep1/impdep2 に Jazelle の固定バインディングが指定されていると明記するが、その内容は非開示である [公開文書]（US7089539B2）
+ [* JMCR の FP ビット = 1 での分類]
+  状態: 未測定
+  未確定の理由:
+   再測定の分類 (§6) は FP=0 の構成のみ。
+   FP=1 で分類が変わるかは測っていない
+ [* 設定レジスタ (JIDR 以外) の読取りの帰結]
+  状態: 未測定
+  未確定の理由:
+   再測定のプローブは JMCR / JPR / JOSCR の読取り命令を一切含まない (全バイト走査で 0 件)。
+   旧ラインの「JMCR 読取りで再起動」記録は未確認として扱う (§7.2)
+ [* CV の電源断・リセットでの扱い]
+  状態: 未分離
+  未確定の理由: CV がプロセスを跨いで持続することは観測した [実測] が、観測したセッション間に電源サイクルがなかったことは証明されておらず、電源断で消えるかは分離できていない (§2.2)
+ [* ゼロ除算・除算オーバーフローの配送先]
+  状態: 未測定
+  未確定の理由: 除算の測定はゼロでない除数で行った (§4.2)
+ [* ハンドラ系バイトコードの null 条件]
+  状態: 未測定
+  未確定の理由: aastore / checkcast / instanceof / getfield / monitorenter 等への null オペランド時の配送先は再測定では測っていない (§6.3)
+ [* JPR 解釈の iaload 以外への適用]
+  状態: 未確認
+  未確定の理由:
+   長さ=ワード1・要素開始=ワード2 は iaload で確定 [実測]。
+   他の配列ロード/ストアと arraylength は個別に測っていない (§2.5)
+ [* 負の長さの配列の扱い]
+  状態: 未測定
+  未確定の理由: 境界検査の符号の扱いと arraylength の返値は再測定では測っていない (§6.3)
+ [* SoC の正確な型番グレード]
+  状態: 未確定
+  未確定の理由:
+   i.MX28 系であることは NK の自己申告と資料で一致するが、型番グレード (i.MX283 等) は対象機の刻印確認等がなく確定していない。
+   コア同定には影響しない
+ [* 公称値との差の帰属]
+  状態: 特定不能
+  未確定の理由:
+   impdep1 がハンドラと確定したため、「未分類の2件がハード実行である」説は impdep1 分について否定された。
+   残る未分類は impdep2 の1件のみで、それがハード実行だとしても実測は 137 となり公称 138 には届かない。
+   公称値自体が資料間で一致せず (134 / 138 / 140、§6.1)、集計条件 (quick を数えるか等) が非公開であるため、差の帰属は特定できない
+ [* JCOTTR (CP14 c4) の実装有無]
+  状態: 未確認 (到達限界)
+  未確定の理由:
+   後世代コアには書込み専用のオペコード変換表 (c4) があるが、ARM926EJ-S が実装するかは未確認。
+   JIDR 低位の値 4 が変換表サイズ欄と読める可能性はあるが、実装を前提にしない [公開文書]（§9.7）[推定]（§9.3）。
+   後世代 TRM は JCOTTR を特権専用と明記しており、本プラットフォームのユーザモードから書込みで判別する試行は未定義命令例外から再起動級の結果が予測されるため実施しない。
+   到達限界として記録する
+ [* JIDR 低位フィールドの 926 での分割]
+  状態: 未確定
+  未確定の理由: `[11:8]` / `[6]` / `[5:0]` の分割は A9/A5 世代のビット表によるもので、926 のシリコンでビット単位に確認されたわけではない [公開文書]（§9.3）
+ [* プリエンプション時の状態保存の実挙動]
+  状態: 未確定
+  未確定の理由:
+   カーネルに Jazelle 文脈保存コードは無い (§7.1)。
+   アーキテクチャ上は「実行状態は全て汎用レジスタにあり、例外ハンドラが通常どおりレジスタを保存・復元すれば正しく往復する」「割込みがバイトコード途中で入った場合は、そのバイトコードを冪等に再実行できることがハード側の要件」と規定されている [公開文書]（§4.2）が、Jazelle 状態でのスレッド切替・割込みの本プラットフォームでの挙動は定まっていない
+ [* データアボート時の Jazelle 状態の扱い]
+  状態: 未測定 (再測定)
+  未確定の理由:
+   再測定では Jazelle 状態のデータアボートを意図的に避けて設計し、直接観測していない。
+   旧ラインの測定（JzStage2 / JzBoundary 2026-12-05）では「OS 例外として正常に配送されずデバイス級ハングに至る」と記録されているが、再測定では未確認であり、配送のどの段階で失われるかと復帰意味論も含めて未確定として扱う (§7.3)
+
+[*** 主要パラメータ]
+table:主要パラメータ
+ [* パラメータ]	[* 値]	[* 出所]
+ JIDR	`0x64100004`	[実測]（§11.1）
+ JMCR / JPR	`0x20000001` / `0x1200`	[実測]（§8.5、§9.2）
+ ハンドラ表整列	1024バイト	[公開コミュニティ]（§9.5）
+ 専用エントリ	+`0x400`〜+`0x41C`、8スロット	[公開コミュニティ]（§13.1）
+ 公称ハード実行数	134 / 138 / 140 (資料差あり)	[公開文書]
+ 実測ハード実行数	136	[実測]（§15.8）
+ 実測ハンドラ数	119	[実測]（2026-12-07/08）
+ 停止	impdep2のみ。4回再現	[実測]（2026-12-08/09）
+
+[*** 参考: JVMS第1版の _quick 対応表]
+これは0xCB–0xFDの伝統的用途の参考であり、[* Jazelleの割当て表ではない]。JVMS第1版が名前を与えるのは0xCB–0xE4の25件。0xDCは第1版では欠番 (Sun classic JVMではinvokeignored_quick)、0xE5はSun classic実装のnonnull_quick、0xE6–0xFDは名前なし。
+
+table:参考: JVMS第1版の _quick 対応表
+ [* op]	[* 名称]	[* op]	[* 名称]	[* op]	[* 名称]
+ 0xCB	ldc_quick	0xD4	getstatic2_quick	0xDD	new_quick
+ 0xCC	ldc_w_quick	0xD5	putstatic2_quick	0xDE	anewarray_quick
+ 0xCD	ldc2_w_quick	0xD6	invokevirtual_quick	0xDF	multianewarray_quick
+ 0xCE	getfield_quick	0xD7	invokenonvirtual_quick	0xE0	checkcast_quick
+ 0xCF	putfield_quick	0xD8	invokesuper_quick	0xE1	instanceof_quick
+ 0xD0	getfield2_quick	0xD9	invokestatic_quick	0xE2	invokevirtual_quick_w
+ 0xD1	putfield2_quick	0xDA	invokeinterface_quick	0xE3	getfield_quick_w
+ 0xD2	getstatic_quick	0xDB	invokevirtualobject_quick	0xE4	putfield_quick_w
+ 0xD3	putstatic_quick
