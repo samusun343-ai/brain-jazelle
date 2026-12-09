@@ -6,7 +6,7 @@ set -e
 SB="$(cd "$(dirname "$0")/../.." && pwd)"
 if [ -d "$SB/toolchain/toolchain19/shims" ]; then PATH="$SB/toolchain/toolchain19/shims:$PATH"; export PATH; fi
 mkdir -p "$SB/build/e4av3"
-python3 "$SB/src/e4av3/jz_table_gen.py" > "$SB/src/e4av3/jz_stubs_gen.s"
+python3 "$SB/src/common/jz_table_gen.py" > "$SB/src/e4av3/jz_stubs_gen.s"
 CFLAGS="-target armv5te-none-eabi -marm -fshort-wchar -ffreestanding -fno-stack-protector -O2"
 clang-19 $CFLAGS -c "$SB/src/e4av3/probe_e4a.c"    -o "$SB/build/e4av3/probe_e4a_c.o"
 clang-19 $CFLAGS -c "$SB/src/e4av3/jz_e4a_asm.s"   -o "$SB/build/e4av3/jz_e4a_asm.o"

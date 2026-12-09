@@ -1,10 +1,18 @@
-@ jz_sweep_asm.s -- JzSweep 用アセンブリ (E4a v3 の jz_e4a_asm.s と同一内容)
+@ jz_all_asm.s -- JzAll 用アセンブリ (JzSweep の jz_sweep_asm.s を基に、
+@ JzAll 項目6 (CP14 ユーザーモードアクセス測定) 用のアクセサを追加したもの。
+@ 進入部 (exec_jazelle / jz_handler_act / jz_exit) は jz_sweep_asm.s と同一)
 @ CP14 Jazelle アクセスは全て .word で直接埋め込む (検証済みエンコーディング):
 @   JIDR 読み   MRC p14,7,r0,c0,c0,0 = 0xEEF00E10
 @   JMCR 書き   MCR p14,7,r0,c2,c0,0 = 0xEEE20E10
 @   JPR  書き   MCR p14,7,r0,c3,c0,0 = 0xEEE30E10
 @   BXJ r12                          = 0xE12FFF2C
-@ JMCR/JOSCR の読取り、JOSCR 書込みは一切含まない (設計書 §3 の安全規則)。
+@ JzAll で追加したアクセサ (項目6 の隔離した子ケースでのみ実行される。
+@ 従来プローブが設計規則で含めなかった命令であり、JzAll では測定対象
+@ そのものとして、ケース単位の子プロセス内でのみ実行する):
+@   JMCR 読み   MRC p14,7,r0,c2,c0,0 = 0xEEF20E10
+@   JPR  読み   MRC p14,7,r0,c3,c0,0 = 0xEEF30E10
+@   JOSCR 読み  MRC p14,7,r0,c1,c0,0 = 0xEEF10E10
+@   JOSCR 書き  MCR p14,7,r0,c1,c0,0 = 0xEEE10E10
     .text
     .align 2
 
@@ -24,6 +32,36 @@ write_jmcr:                 @ r0 = 書く値
     .type write_jpr, %function
 write_jpr:                  @ r0 = 書く値
     .word 0xEEE30E10
+    bx lr
+
+@ ------------------------------------------------------------------
+@ JzAll 項目6 (CP14 ユーザーモードアクセス) 用アクセサ。
+@ ユーザーモードで未定義命令例外になれば、その子プロセスは例外
+@ コードで終了し、親が FAULT として記録する (それが測定結果)。
+@ 成功すれば読み値が r0 で返る / 書込みが完了して戻る。
+
+    .global read_jmcr
+    .type read_jmcr, %function
+read_jmcr:
+    .word 0xEEF20E10        @ MRC p14,7,r0,c2,c0,0 (JMCR 読み)
+    bx lr
+
+    .global read_jpr
+    .type read_jpr, %function
+read_jpr:
+    .word 0xEEF30E10        @ MRC p14,7,r0,c3,c0,0 (JPR 読み)
+    bx lr
+
+    .global read_joscr
+    .type read_joscr, %function
+read_joscr:
+    .word 0xEEF10E10        @ MRC p14,7,r0,c1,c0,0 (JOSCR 読み)
+    bx lr
+
+    .global write_joscr
+    .type write_joscr, %function
+write_joscr:                @ r0 = 書く値
+    .word 0xEEE10E10        @ MCR p14,7,r0,c1,c0,0 (JOSCR 書き)
     bx lr
 
 @ ------------------------------------------------------------------
