@@ -1,6 +1,6 @@
 # JVM 導入可行性と実動試行 (edjdb.dll の JNI 層を動かせるか)
 
-> **位置づけ注記 (2026-12-09)**: 本書は旧ラインの調査記録であり、本文は当時の記録のまま残してある。Entier の edjdb.dll (JNI 層) を実動させる可行性調査の記録で、Jazelle の仕様書ではない。Jazelle 仕様の現行の確定事項は正本 `specs/latest/jazelle-scrapbox-fixed.txt` (内部版は `specs/jazelle-spec.md`) による。
+> **位置づけ注記 (2026-12-09)**: 本書は旧ラインの調査記録であり、本文は当時の記録のまま残してある。Entier の edjdb.dll (JNI 層) を実動させる可行性調査の記録で、Jazelle の仕様書ではない。Jazelle 仕様の現行の確定事項は正本 `specs/latest/jazelle-scrapbox-fixed.txt` による。
 
 ユーザー指示: 「JVMを作れないか？」
 対象: 休眠中と判明した edjdb.dll (Entier 辞書エンジンの JNI ネイティブ実装、全59輸出) を、

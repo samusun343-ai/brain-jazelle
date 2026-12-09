@@ -1,6 +1,6 @@
 # Avian 土台の自前 JVM (Brain / WinCE ARM) — 移植ライン報告書
 
-> **位置づけ注記 (2026-12-09)**: 本書は旧ラインの移植ライン報告書であり、本文は当時の記録のまま残してある。Avian への Jazelle 統合の作業経緯は `campaigns/CAMPAIGN-JB.md` と併せて読む。Jazelle 仕様の現行の確定事項は正本 `specs/latest/jazelle-scrapbox-fixed.txt` (内部版は `specs/jazelle-spec.md`) による。
+> **位置づけ注記 (2026-12-09)**: 本書は旧ラインの移植ライン報告書であり、本文は当時の記録のまま残してある。Avian への Jazelle 統合の作業経緯は `campaigns/CAMPAIGN-JB.md` と併せて読む。Jazelle 仕様の現行の確定事項は正本 `specs/latest/jazelle-scrapbox-fixed.txt` による。
 
 ## ユーザー決定と到達目標
 

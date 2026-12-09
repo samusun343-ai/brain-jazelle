@@ -8,7 +8,6 @@ SHARP Brain（PW-AJ2 / ED-AJ2、ARM926EJ-S / i.MX28、Windows CE）上で **Jaze
 
 **Jazelle 仕様の正本は [`specs/latest/jazelle-scrapbox-fixed.txt`](specs/latest/jazelle-scrapbox-fixed.txt)** です。仕様の確定事項はまずここを見てください。
 
-- `specs/jazelle-spec.md` — Jazelle 仕様の内部版（経緯・根拠への参照を含む詳細版）
 - `specs/share/jazelle-spec.md` — 共有版（単体で完結する版）
 - `specs/share/jazelle-spec-cosense.md` — 共有版を Cosense（Scrapbox）貼り付け用に機械変換したコピー（内容は共有版と同一）
 - `specs/dcp-spec.md` / `specs/ocram-spec.md` — DCP / OCRAM 仕様の内部版（共有版は `specs/share/` に同名で置く）
@@ -39,10 +38,9 @@ SHARP Brain（PW-AJ2 / ED-AJ2、ARM926EJ-S / i.MX28、Windows CE）上で **Jaze
 | パス | 内容 | 位置づけ |
 |---|---|---|
 | `specs/latest/jazelle-scrapbox-fixed.txt` | Jazelle 仕様の正本（最新の実装メモ） | **現行・正本** |
-| `specs/jazelle-spec.md` | Jazelle 仕様の内部版（詳細版） | 現行 |
 | `specs/share/` | 仕様書の共有版（`jazelle-spec.md`、Cosense 用コピー `jazelle-spec-cosense.md`、`dcp-spec.md`、`ocram-spec.md`） | 現行 |
 | `specs/dcp-spec.md` / `specs/ocram-spec.md` | DCP / OCRAM 仕様の内部版 | 現行 |
-| `probes-2026-12/` | 2026-12 の再測定で作成したプローブ／テストソース一式（E1/E3、E2、E4a、全域スイープ JzSweep、0xFF 切り分け JzFF、BerFault、BER ビルド記録）。`src/` が本体、`readme/` が各パッケージの手順書、`tools/` が解析スクリプトと統合結果表 `sweep_merged.tsv` | 現行の測定系 |
+| `probes-2026-12/` | 2026-12 の再測定で作成したプローブ／テストソース一式（E1/E3、E2、E4a、全域スイープ JzSweep、0xFF 切り分け JzFF v1 / v2、追加測定 JzExtra / JzCvCheck、全再測定 JzAll、BerFault、BER ビルド記録）。`src/` が本体（共通部品は `src/common/`）、`readme/` が各パッケージの手順書、`tools/` が解析スクリプトと統合結果表 `sweep_merged.tsv` | 現行の測定系 |
 | `reports/jazelle-bytecode-table.md` | 全バイトコード実測対応表。再測定と全件機械照合済み | 現行参照可 |
 | `reports/` のその他 | 旧ラインの報告・調査記録（`jvm-jazelle.md`、`jazelle-probe-e.md`、`jazelle-undefined-reexam.md`、`jvm-feasibility.md`、`jvm-avian.md`、`jvm-ownbuild.md`、`java-doom.md`、`selector-scalpel-notes.md`） | 歴史的記録（各ファイル冒頭の位置づけ注記のとおり、本文は当時のまま） |
 | `campaigns/` | 作業ログ：`CAMPAIGN-JB.md`（Avian 統合）、`CAMPAIGN-JU.md`（Jazelle 未確定事項）、`CAMPAIGN-W.md`（自前 JVM の到達限界）、`CAMPAIGN-PXP.md`（PXP 全容解明）、`PROBE-DCP.md`（DCP/PXP/OCRAM マップ可否プローブ） | 歴史的記録 |
