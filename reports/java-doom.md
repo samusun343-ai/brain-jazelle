@@ -1,5 +1,7 @@
 # Java DOOM 移植 (Brain 上の Mysaifu JVM で DOOM を動かす)
 
+> **位置づけ注記 (2026-12-09)**: 本書は旧ラインの応用実験の記録であり、本文は当時の記録のまま残してある。Mysaifu JVM 上で DOOM を動かした移植記録で、Jazelle 仕様の確定事項を述べる文書ではない。Jazelle 仕様の現行の確定事項は正本 `specs/latest/jazelle-scrapbox-fixed.txt` (内部版は `specs/jazelle-spec.md`) による。
+
 任務: Brain 上の Mysaifu JVM (Java 1.6、AWT 実動実証済み、
 jvm-feasibility.md §5〜§9) で、純 Java 製 DOOM を実際に動かし、
 画面と速度を実測する。

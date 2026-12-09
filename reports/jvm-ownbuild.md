@@ -1,5 +1,7 @@
 # JVM 自前構築 可行性調査 (Brain / WinCE ARM)
 
+> **位置づけ注記 (2026-12-09)**: 本書は旧ラインの可行性調査の記録であり、本文は当時の記録のまま残してある。自前 JVM の到達限界を追った作業記録は `campaigns/CAMPAIGN-W.md`。Jazelle 仕様の現行の確定事項は正本 `specs/latest/jazelle-scrapbox-fixed.txt` (内部版は `specs/jazelle-spec.md`) による。
+
 ユーザー問い:「jvmを自前構築することはできないか？/コミュニティで公開したいから自前のが欲しい。/自前のだと最適化とか色々できるから。」
 
 - 対象: SHARP Brain (ED-AJ2、WinCE 6.0、ARM) 向け JVM を自前ビルドできるかの可行性。

@@ -1,5 +1,7 @@
 # Selector / Scalpel 調査ノート (2026-12-04)
 
+> **位置づけ注記 (2026-12-09)**: 本書は旧ラインの調査ノートであり、本文は当時の記録のまま残してある。Selector / Scalpel の運用知識と、DCP / PXP の物理アドレス取得運用の根拠資料。現行の DCP / OCRAM 仕様は `specs/dcp-spec.md` / `specs/ocram-spec.md`、Jazelle 仕様の正本は `specs/latest/jazelle-scrapbox-fixed.txt` による。
+
 ユーザー提供の実機環境知識 (2026-12-04):
 
 - 「unhandled exception で OS ごと落ちるのは、そういう仕様の debugger が
