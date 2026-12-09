@@ -1,6 +1,6 @@
 # DCP 仕様書 — i.MX28 DCP プログラミング仕様 (ED-AJ2)
 
-最終版: 2026-12-03。本書は、SHARP Brain ED-AJ2 (SoC は i.MX28、OS は Windows CE 6) の **DCP (Data Co-Processor)** を使うための**実装規範**である。レジスタ・能力・記述子形式・ジョブ手順・バッファ配置の制約を定める。測定の経緯と判定記録は `work-dcp/PROBE-DCP.md` (プローブ第1〜3弾) にあり、本書には持ち込まない。
+最終版: 2026-12-03。本書は、SHARP Brain ED-AJ2 (SoC は i.MX28、OS は Windows CE 6) の **DCP (Data Co-Processor)** を使うための**実装規範**である。レジスタ・能力・記述子形式・ジョブ手順・バッファ配置の制約を定める。測定の経緯と判定記録は `campaigns/PROBE-DCP.md` (プローブ第1〜3弾) にあり、本書には持ち込まない。
 
 ## 出所の凡例
 

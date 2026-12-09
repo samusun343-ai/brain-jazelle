@@ -1,6 +1,6 @@
 # OCRAM 仕様書 — i.MX28 オンチップ SRAM 仕様 (ED-AJ2)
 
-最終版: 2026-12-03。本書は、SHARP Brain ED-AJ2 (SoC は i.MX28、OS は Windows CE 6) の **OCRAM (オンチップ SRAM)** の**実装規範**である。アドレス配置・容量・アクセス方法・DMA バッファとしての性質・使用作法を定める。測定の経緯と判定記録は `work-dcp/PROBE-DCP.md` (プローブ第1弾・第3弾) にあり、本書には持ち込まない。
+最終版: 2026-12-03。本書は、SHARP Brain ED-AJ2 (SoC は i.MX28、OS は Windows CE 6) の **OCRAM (オンチップ SRAM)** の**実装規範**である。アドレス配置・容量・アクセス方法・DMA バッファとしての性質・使用作法を定める。測定の経緯と判定記録は `campaigns/PROBE-DCP.md` (プローブ第1弾・第3弾) にあり、本書には持ち込まない。
 
 ## 出所の凡例
 

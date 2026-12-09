@@ -3,8 +3,9 @@
 2026-12-05〜12-08 に SHARP Brain PW-AJ2 (ARM926EJ-S / WinCE 6.0) 実機で
 行った Jazelle 再測定のために新規作成したプローブとツールのソース。
 旧 `probes/` / `hw/probes/` は削除され、本ディレクトリに置き換わった。
-測定結果と判定は `specs/jazelle-spec.md` / `specs/share/jazelle-spec.md`
-(2026-12-08 版) に反映されている。
+測定結果と判定は仕様書に反映されている。現行の正本は
+`specs/latest/jazelle-scrapbox-fixed.txt`、内部版は `specs/jazelle-spec.md`、
+共有版は `specs/share/jazelle-spec.md` (いずれも 2026-12-09 版)。
 
 ## 構成
 
