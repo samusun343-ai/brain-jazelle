@@ -22,6 +22,7 @@
 | `src/jzextra/` | JzExtra: 残件の一括測定 (ゼロ除算、各型ロード/ストアの要素レイアウト、arraylength、負の長さ、FP=1 スポットチェック、ハンドラ進入時レジスタ記録) |
 | `src/jzcv/` | JzCvCheck: 電源入れ直し直後の初回進入で +0x410 が発火するかだけを確認する最小構成。本体は `src/jzextra/probe_jzextra.c` を共有し、ケース表とファイル名だけを差し替える |
 | `src/jzall/` | JzAll: 全項目を1アプリで測り直す統合版 (590ケース: 起動直後チェック、FP=0 / FP=1 の全256スイープ、例外条件、配列レイアウト、CP14 読書き、書込み順序、0xFF 機序を最後尾に配置) |
+| `src/jzall2/` | JzAll2: JzAll v1 実機実行で未実施だった分だけを測る修正版 (331ケース: FP=1 スイープ 0x00–0xFE (0xFF はスイープから除外)、追加66、書込み順序、CP14 読書きを 0xFF 機序の直前に配置、0xFF 機序を最後尾に配置。ログのバッファ化で高速化し、親タイムアウトを確実化) |
 | `src/common/` | 複数プローブで byte 一致していた共通部品 (`jz_table_gen.py`: ハンドラ表スタブ生成器、`jz_sweep_asm.s`: スイープ用進入アセンブリ)。各 `build_*.sh` はここを参照する。e2 の `jz_table_gen.py` は当時のコメントが異なるため各配置のまま残してある。`wincedef.h` は版ごとに宣言が異なるため共通化していない |
 | `tools/` | 解析用スクリプト (スタック準備監査 `audit_stack_prep.py`、スイープ結果統合 `merge_sweep.py`、exe 検証 `verify_sweep_exe.py`) と統合結果表 `sweep_merged.tsv` |
 | `readme/` | 各実機パッケージの README (配置・実行手順・結果の読み方) |
