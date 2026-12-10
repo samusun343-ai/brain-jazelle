@@ -1490,6 +1490,33 @@ static void run_one(int mode, DWORD idx) {
     g_tally[cls]++;
 }
 
+/* 完了表示 (v1 改訂で追加): 全ケース終了後、summary を閉じてから
+   画面にダイアログを 1 回だけ出す。測定内容・ケース・ログ形式には
+   一切触れない。MessageBoxW は序数輸入せず、スレッド系 API と同じ
+   実行時解決 (GetModuleHandleW / GetProcAddressW、どちらも実機検証
+   済み序数 1177 / 530 で輸入済み) で引く。理由:
+   (1) coredll が MessageBoxW を名前で輸出していることは、実機で
+       動作確認済みの BER インストーラ (MessageBoxW を名前輸入し、
+       完了ダイアログを表示する) で裏が取れている。
+   (2) 序数輸入を追加すると、万一序数が違った場合に exe 自体が
+       起動せず測定全体が失われる。実行時解決なら解決に失敗しても
+       測定とログは無事で、表示だけが出ない。
+   呼び出しは log_close() の後なので、表示側で何が起きても
+   測定データには影響しない。0xFF ケースで子が止まったまま親が
+   タイムアウトして終わる経路でも、親は必ずここへ到達する。 */
+typedef int (*PFN_MessageBoxW)(void *, const WCHAR *, const WCHAR *, UINT);
+static void show_done_dialog(void) {
+    HANDLE hmod = GetModuleHandleW(L"coredll.dll");
+    PFN_MessageBoxW pMessageBoxW;
+    if (!hmod) return;
+    pMessageBoxW = (PFN_MessageBoxW)resolve_one(hmod, "MessageBoxW");
+    if (!pMessageBoxW) return;
+    pMessageBoxW((void *)0,
+                 L"測定が完了しました。\r\n"
+                 L"ログファイル (jzall_summary.txt 等 4 つ) を回収してください。",
+                 L"JzAll 完了", 0 /* MB_OK */);
+}
+
 static void launcher(void) {
     WCHAR sumlog[300];
     DWORD i;
@@ -1535,6 +1562,7 @@ static void launcher(void) {
     log_str(" RETURNED="); log_dec(g_tally[10]);
     log_str("\r\n");
     log_close();
+    show_done_dialog();
     ExitThread(0);
 }
 
