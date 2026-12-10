@@ -8,6 +8,7 @@ SHARP Brain（PW-AJ2 / ED-AJ2、ARM926EJ-S / i.MX28、Windows CE）上で **Jaze
 
 **Jazelle 仕様の正本は [`specs/latest/jazelle-scrapbox-fixed.txt`](specs/latest/jazelle-scrapbox-fixed.txt)** です。仕様の確定事項はまずここを見てください。
 
+- `specs/latest/jazelle-implementation-spec.md` — QEMU 実装用仕様書（CPU モデル側の振る舞いを定める実装仕様。全記述に出所タグ付き、未確定事項を一覧化。正本が「実機で使うための実装メモ」であるのに対し、こちらは「エミュレータに実装するための仕様」）
 - `specs/share/jazelle-spec.md` — 共有版（単体で完結する版）
 - `specs/share/jazelle-spec-cosense.md` — 共有版を Cosense（Scrapbox）貼り付け用に機械変換したコピー（内容は共有版と同一）
 - `specs/dcp-spec.md` / `specs/ocram-spec.md` — DCP / OCRAM 仕様の内部版（共有版は `specs/share/` に同名で置く）
@@ -19,7 +20,7 @@ SHARP Brain（PW-AJ2 / ED-AJ2、ARM926EJ-S / i.MX28、Windows CE）上で **Jaze
 ### Jazelle / Java
 
 - **BXJ によるバイトコードのハードウェア実行を実機で確認**（プローブC v2: path=1、result=4、再起動なしで完走）。固定設定は JMCR=0x20000001（JE=1、AP=1 直接ポインタ）/ JPR=0x1200。
-- **全バイトコード分類が完了：ハード実行 136 / ハンドラ 119 / 停止 1**（136+119+1=256、2026-12-05〜12-08 の再測定 JzSweep で全件を取り直し確定）。HANDLER の 119 件は例外なく自身の op 番号のエントリへの配送。impdep1（0xFE）は HANDLER/254、impdep2（0xFF）は BXJ 進入後に復帰も配送もなく停止（スイープと JzFF v1 / v2 で通算6回再現、機序は未確定）。
+- **全バイトコード分類が完了：ハード実行 136 / ハンドラ 119 / 停止 1**（136+119+1=256、2026-12-05〜12-08 の再測定 JzSweep で全件を取り直し確定）。HANDLER の 119 件は例外なく自身の op 番号のエントリへの配送。impdep1（0xFE）は HANDLER/254、impdep2（0xFF）は BXJ 進入後に復帰も配送もなく停止（スイープ、JzFF v1 / v2、JzAll で通算7回再現、機序は未確定）。
 - 専用エントリは +0x400（null、iaload で確定）/ +0x404（範囲外、iaload で確定。進入時 r12 に要素アドレスの計算位置が残る）/ +0x410（設定無効）を実測確定。+0x408 / +0x40C / +0x414 / +0x418 / +0x41C は再測定でも発火せず用途未確定。
 - 0xCB–0xFD は JVM 仕様で未割当の域だが、本機では 51 件全てが自身の番号のエントリへハンドラ配送される（実測）。文献上は JCOTTR の設定可能オプコードの範囲とされるが、本機に JCOTTR が存在するかは未確認。
 - 安全上の運用ルール：ユーザモードで JIDR 以外の Jazelle 設定レジスタを**読まない**（設定値はシャドウ保持のみ）。なお「読むと実機が再起動する」という旧記録は、2026-12 の再測定では確認していない（再測定のプローブは読取り命令自体を含まない）。未処理例外が再起動に至ること自体は再測定でも観測されており、BER（Brain Exception Reporter）を JIT デバッガとして登録すると再起動なしに例外を捕捉できることを実測で確認した（Jazelle 起源のフォルトも捕捉できた）。
@@ -38,6 +39,7 @@ SHARP Brain（PW-AJ2 / ED-AJ2、ARM926EJ-S / i.MX28、Windows CE）上で **Jaze
 | パス | 内容 | 位置づけ |
 |---|---|---|
 | `specs/latest/jazelle-scrapbox-fixed.txt` | Jazelle 仕様の正本（最新の実装メモ） | **現行・正本** |
+| `specs/latest/jazelle-implementation-spec.md` | QEMU 実装用仕様書（出所タグ付き、未確定事項一覧つき） | 現行 |
 | `specs/share/` | 仕様書の共有版（`jazelle-spec.md`、Cosense 用コピー `jazelle-spec-cosense.md`、`dcp-spec.md`、`ocram-spec.md`） | 現行 |
 | `specs/dcp-spec.md` / `specs/ocram-spec.md` | DCP / OCRAM 仕様の内部版 | 現行 |
 | `probes-2026-12/` | 2026-12 の再測定で作成したプローブ／テストソース一式（E1/E3、E2、E4a、全域スイープ JzSweep、0xFF 切り分け JzFF v1 / v2、追加測定 JzExtra / JzCvCheck、全再測定 JzAll、BerFault、BER ビルド記録）。`src/` が本体（共通部品は `src/common/`）、`readme/` が各パッケージの手順書、`tools/` が解析スクリプトと統合結果表 `sweep_merged.tsv` | 現行の測定系 |
