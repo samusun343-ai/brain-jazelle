@@ -44,9 +44,9 @@ SHARP Brain（PW-AJ2 / ED-AJ2、ARM926EJ-S / i.MX28、Windows CE）上で **Jaze
 | `specs/dcp-spec.md` / `specs/ocram-spec.md` | DCP / OCRAM 仕様の内部版 | 現行 |
 | `probes-2026-12/` | 2026-12 の再測定で作成したプローブ／テストソース一式（E1/E3、E2、E4a、全域スイープ JzSweep、0xFF 切り分け JzFF v1 / v2、追加測定 JzExtra / JzCvCheck、全再測定 JzAll、BerFault、BER ビルド記録）。`src/` が本体（共通部品は `src/common/`）、`readme/` が各パッケージの手順書、`tools/` が解析スクリプトと統合結果表 `sweep_merged.tsv` | 現行の測定系 |
 | `reports/jazelle-bytecode-table.md` | 全バイトコード実測対応表。再測定と全件機械照合済み | 現行参照可 |
-| `reports/` のその他 | 旧ラインの報告・調査記録（`jvm-jazelle.md`、`jazelle-probe-e.md`、`jazelle-undefined-reexam.md`、`jvm-feasibility.md`、`jvm-avian.md`、`jvm-ownbuild.md`、`java-doom.md`、`selector-scalpel-notes.md`） | 歴史的記録（各ファイル冒頭の位置づけ注記のとおり、本文は当時のまま） |
+| `reports/` のその他 | 旧ラインの報告・調査記録（`jvm-jazelle.md` 等）と、2026-12 再測定の設計・ビルド・判定報告（`p0-cpu-identification.md`、`community-sources.md`、`ber-mechanism.md`、`e2-*.md`、`e4a-*.md`、`sweep-*.md`、`jzff-*.md`、`jzextra-*.md`、`jzall-*.md`、`jzall2-build.md` 等） | 旧ライン分は歴史的記録、再測定分は判定の根拠記録（本文は当時のまま） |
 | `campaigns/` | 作業ログ：`CAMPAIGN-JB.md`（Avian 統合）、`CAMPAIGN-JU.md`（Jazelle 未確定事項）、`CAMPAIGN-W.md`（自前 JVM の到達限界）、`CAMPAIGN-PXP.md`（PXP 全容解明）、`PROBE-DCP.md`（DCP/PXP/OCRAM マップ可否プローブ） | 歴史的記録 |
-| `results/` | 実機結果の生データ（一次資料）：`probes-2026-11-30/`（プローブ A–E）、`jzavian-2026-12-01/`、`jzall-2026-12-02/`、`jzlight-2026-12-03/`、`jzfinal-2026-12-03/`、`dcpprobe.txt`（DCP プローブ第1弾） | 一次資料 |
+| `results/` | 実機結果の生データ（一次資料）：旧ライン分（`probes-2026-11-30/`、`jzavian-2026-12-01/`、`jzall-2026-12-02/`、`jzlight-2026-12-03/`、`jzfinal-2026-12-03/`、`dcpprobe.txt`）と 2026-12 再測定分（`jzprobe-e1e3*-realdevice-2026-12-06/`、`berfault-realdevice-2026-12-06/`、`jzprobe-e2*-realdevice-2026-12-06/`・`-2026-12-07/`、`jzprobe-e4a*-realdevice-2026-12-07/`、`jzsweep*-realdevice-2026-12-07/`・`-2026-12-08/`、`jzff-realdevice-2026-12-09/`、`jzff-v2-realdevice-2026-12-09/`、`jzextra-realdevice-2026-12-09/`、`jzall-realdevice-2026-12-11/`） | 一次資料 |
 
 旧 `probes/` と `hw/` のツリーは整理済みで現存しません（プローブは `probes-2026-12/` に置き換え、hw 配下の記録は `campaigns/` / `results/` へ統合）。
 
