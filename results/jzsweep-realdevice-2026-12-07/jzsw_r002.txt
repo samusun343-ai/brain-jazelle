@@ -1,0 +1,1 @@
+op=0x02 name=iconst_m1 class=HW entry=- status=0 hits=172

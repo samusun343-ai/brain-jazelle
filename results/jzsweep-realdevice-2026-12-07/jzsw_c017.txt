@@ -1,0 +1,43 @@
+CHILD START op=0x11 name=sipush (jzsweep v1)
+CHILD tick=0x00015C0D
+Sweep table=0x00190000
+Sweep jstack=0x001A0000
+Sweep locals=0x001B0000
+Sweep bytecode_addr=0x001D0000
+Sweep array_addr=0x001E0000
+Sweep local1=0x00000000
+Sweep seq len=3 bytes=11 00 2A
+E1 jidr=0x64100004
+STEP: write JPR=0x1200, JMCR=0x20000001
+STEP: config written, before BXJ
+STEP: returned from exec_jazelle
+Sweep status=0x00000000
+Sweep status_global=0x00000000
+Sweep records
+ hits_total=1
+ HITCOUNT idx=172 off=0x000002B0 count=1
+ HIT idx=172 off=0x000002B0
+  lr(java_pc)=0x001D0003
+  cpsr_at_entry=0x60000010
+  saved_lr=0x001D0003
+  r0=0x0000002A
+  r1=0x00000000
+  r2=0x00000000
+  r3=0x00000000
+  r4=0x001E0000
+  r5=0x00190000
+  r6=0x001A0004
+  r7=0x001B0000
+  r8=0x0001B320
+  r9=0x0001A868
+  r10=0x0001A43C
+  r11=0x0002FD88
+  r12=0x000157C4
+  mem_mask=0x0000000E
+  mem[r6-8]=not_captured
+  mem[r6-4]=0x0000002A
+  mem[r6]=0x00000000
+  mem[r6+4]=0x00000000
+SWEEP_RESULT op=0x11 name=sipush class=HW entry=- status=0 hits=172
+STEP: restored JMCR=0 JPR=0
+CHILD END op=0x11

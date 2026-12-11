@@ -1,0 +1,9 @@
+CHILD START case=e2_lr (e2v1)
+CHILD tick=0x000372F1
+E2 table=0x00190000
+E2 jstack=0x001A0000
+E2 locals=0x001B0000
+E2 bytecode_addr=0x001D0000
+E1 jidr=0x64100004
+STEP attempt 1: write JPR=0x1200, JMCR=0x20000001
+STEP attempt 1: config written, before BXJ

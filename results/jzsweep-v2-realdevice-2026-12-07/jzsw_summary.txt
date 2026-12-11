@@ -1,0 +1,3 @@
+==== JzSweep v2 START ====
+cases=165 ops=0x5B-0xFF timeout_ms=20000
+LAUNCH tick=0x00005DD3

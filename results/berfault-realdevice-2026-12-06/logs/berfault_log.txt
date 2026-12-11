@@ -1,0 +1,76 @@
+
+==== BerFault START ====
+LAUNCH tick=0x0005280E
+CASE BEGIN ok
+CASE END ok exit=0x00000000
+----- child log ok -----
+CHILD START case=ok (berfault)
+CHILD tick=0x00052874
+STEP ok: no fault, exiting normally
+CHILD END case=ok (reached end)
+----- end child log -----
+CASE BEGIN null
+
+==== BerFault START ====
+LAUNCH tick=0x00099BA6
+CASE BEGIN ok
+CASE END ok exit=0x00000000
+----- child log ok -----
+CHILD START case=ok (berfault)
+CHILD tick=0x00099CD7
+STEP ok: no fault, exiting normally
+CHILD END case=ok (reached end)
+----- end child log -----
+CASE BEGIN null
+
+==== BerFault START ====
+LAUNCH tick=0x00017AB8
+CASE BEGIN ok
+CASE END ok exit=0x00000000
+----- child log ok -----
+CHILD START case=ok (berfault)
+CHILD tick=0x00017B43
+STEP ok: no fault, exiting normally
+CHILD END case=ok (reached end)
+----- end child log -----
+CASE BEGIN null
+CASE END null exit=0xC0000005
+----- child log null -----
+CHILD START case=null (berfault)
+CHILD tick=0x00017C57
+STEP null: about to read address 0x00000000
+----- end child log -----
+CASE BEGIN udf
+CASE END udf exit=0xC000001D
+----- child log udf -----
+CHILD START case=udf (berfault)
+CHILD tick=0x00018C77
+STEP udf: about to execute UDF 0xE7F000F0
+----- end child log -----
+==== BerFault DONE ====
+
+==== BerFault START ====
+LAUNCH tick=0x0002BBC1
+CASE BEGIN ok
+CASE END ok exit=0x00000000
+----- child log ok -----
+CHILD START case=ok (berfault)
+CHILD tick=0x0002BC37
+STEP ok: no fault, exiting normally
+CHILD END case=ok (reached end)
+----- end child log -----
+CASE BEGIN null
+CASE END null exit=0xC0000005
+----- child log null -----
+CHILD START case=null (berfault)
+CHILD tick=0x0002BD4F
+STEP null: about to read address 0x00000000
+----- end child log -----
+CASE BEGIN udf
+CASE END udf exit=0xC000001D
+----- child log udf -----
+CHILD START case=udf (berfault)
+CHILD tick=0x0002CB20
+STEP udf: about to execute UDF 0xE7F000F0
+----- end child log -----
+==== BerFault DONE ====

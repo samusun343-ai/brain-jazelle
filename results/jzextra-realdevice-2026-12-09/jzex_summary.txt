@@ -1,0 +1,100 @@
+==== JzExtra v1 START ====
+cases=44 timeout_ms=20000 jmcr_fp0=0x20000001 jmcr_fp1=0x60000001 (FP=JMCR bit30; fp1 cases carry jmcr=0x60000001 in the result line)
+LAUNCH tick=0x000078FF
+CASE case=warmup_nop launching tick=0x00007963
+case=warmup_nop class=HW entry=- status=0 hits=172,260 r0=0x00000000 m8=- m4=- m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=1 exit=0x00000000
+CASE case=idiv_zero launching tick=0x00008B4D
+case=idiv_zero class=HANDLER entry=108 status=1 hits=108 r0=0x0000002A m8=0x0000002A m4=0x00000000 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+   HIT idx=108 lr=0x001D0003 cpsr=0x60000010 r0=0x0000002A r1=0x00000000 r2=0x00000000 r3=0x00000000 r4=0x001E0000 r5=0x00190000 r6=0x001A0008 r7=0x001B0000 r8=0x001D0004 r9=0x000177D4 r10=0xFFFFFEF8 r11=0x0002FD88 r12=0x00015BCC slr=0x001D0003 m8=0x0000002A m4=0x00000000 m0=0x00000000 mp4=0x00000000
+CASE case=idiv_norm launching tick=0x00009B95
+case=idiv_norm class=HANDLER entry=108 status=1 hits=108 r0=0x0000002A m8=0x0000002A m4=0x00000003 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+   HIT idx=108 lr=0x001D0003 cpsr=0x60000010 r0=0x0000002A r1=0x00000003 r2=0x00000000 r3=0x00000000 r4=0x001E0000 r5=0x00190000 r6=0x001A0008 r7=0x001B0000 r8=0x001D0004 r9=0x000177F4 r10=0xFFFFFEF8 r11=0x0002FD88 r12=0x00015BCC slr=0x001D0003 m8=0x0000002A m4=0x00000003 m0=0x00000000 mp4=0x00000000
+CASE case=irem_zero launching tick=0x0000AC04
+case=irem_zero class=HANDLER entry=112 status=1 hits=112 r0=0x0000002F m8=0x0000002F m4=0x00000000 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=irem_norm launching tick=0x0000B987
+case=irem_norm class=HANDLER entry=112 status=1 hits=112 r0=0x0000002F m8=0x0000002F m4=0x00000003 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=ldiv_zero launching tick=0x0000C70B
+case=ldiv_zero class=HANDLER entry=109 status=1 hits=109 r0=0x0000002A m8=0x00000000 m4=0x00000000 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=ldiv_norm launching tick=0x0000D4C4
+case=ldiv_norm class=HANDLER entry=109 status=1 hits=109 r0=0x0000002A m8=0x00000003 m4=0x00000000 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=lrem_zero launching tick=0x0000E270
+case=lrem_zero class=HANDLER entry=113 status=1 hits=113 r0=0x0000002F m8=0x00000000 m4=0x00000000 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=lrem_norm launching tick=0x0000F02B
+case=lrem_norm class=HANDLER entry=113 status=1 hits=113 r0=0x0000002F m8=0x00000003 m4=0x00000000 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=arraylength_null launching tick=0x00010263
+case=arraylength_null class=SPECIAL entry=256 status=6 hits=256 r0=0x00000000 m8=- m4=- m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+   HIT idx=256 lr=0x001D0001 cpsr=0x60000010 r0=0x00000000 r1=0x00000000 r2=0x00000000 r3=0x00000000 r4=0x00000000 r5=0x00190004 r6=0x001A0000 r7=0x001B0000 r8=0x001D0002 r9=0x000178D4 r10=0xFFFFFEF8 r11=0x0002FD88 r12=0x001D0000 slr=0x001D0001 m8=- m4=- m0=0x00000000 mp4=0x00000000
+CASE case=arraylength_norm launching tick=0x00011250
+case=arraylength_norm class=HW entry=- status=0 hits=172 r0=0x00000004 m8=- m4=0x00000004 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=iaload_typed_0 launching tick=0x00011FDA
+case=iaload_typed_0 class=HW entry=- status=0 hits=172 r0=0x11223344 m8=- m4=0x11223344 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=iaload_typed_1 launching tick=0x00012D27
+case=iaload_typed_1 class=HW entry=- status=0 hits=172 r0=0x55667788 m8=- m4=0x55667788 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=baload_0 launching tick=0x00013A64
+case=baload_0 class=HW entry=- status=0 hits=172 r0=0x00000044 m8=- m4=0x00000044 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=baload_1 launching tick=0x000147C3
+case=baload_1 class=HW entry=- status=0 hits=172 r0=0x00000033 m8=- m4=0x00000033 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=baload_4 launching tick=0x000154FA
+case=baload_4 class=HW entry=- status=0 hits=172 r0=0xFFFFFF88 m8=- m4=0xFFFFFF88 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=caload_0 launching tick=0x00016243
+case=caload_0 class=HW entry=- status=0 hits=172 r0=0x00003344 m8=- m4=0x00003344 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=caload_1 launching tick=0x00016F42
+case=caload_1 class=HW entry=- status=0 hits=172 r0=0x00001122 m8=- m4=0x00001122 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=caload_3 launching tick=0x00017C68
+case=caload_3 class=HW entry=- status=0 hits=172 r0=0x00005566 m8=- m4=0x00005566 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=saload_2 launching tick=0x000189AB
+case=saload_2 class=HW entry=- status=0 hits=172 r0=0x00007788 m8=- m4=0x00007788 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=saload_6 launching tick=0x000196F0
+case=saload_6 class=HW entry=- status=0 hits=172 r0=0xFFFFFF00 m8=- m4=0xFFFFFF00 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=laload_0 launching tick=0x0001A44B
+case=laload_0 class=HW entry=- status=0 hits=172 r0=0x001E0000 m8=0x11223344 m4=0x55667788 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=laload_1 launching tick=0x0001B1DD
+case=laload_1 class=HW entry=- status=0 hits=172 r0=0x001E0000 m8=0x99AABBCC m4=0xDDEEFF00 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=faload_0 launching tick=0x0001BF90
+case=faload_0 class=HW entry=- status=0 hits=172 r0=0x11223344 m8=- m4=0x11223344 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=faload_1 launching tick=0x0001CCF2
+case=faload_1 class=HW entry=- status=0 hits=172 r0=0x55667788 m8=- m4=0x55667788 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=daload_0 launching tick=0x0001DA43
+case=daload_0 class=HW entry=- status=0 hits=172 r0=0x001E0000 m8=0x11223344 m4=0x55667788 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=daload_1 launching tick=0x0001E7B5
+case=daload_1 class=HW entry=- status=0 hits=172 r0=0x001E0000 m8=0x99AABBCC m4=0xDDEEFF00 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=aaload_0 launching tick=0x0001F54D
+case=aaload_0 class=HW entry=- status=0 hits=172 r0=0x001E0000 m8=- m4=0x001E0000 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=aaload_1 launching tick=0x00020297
+case=aaload_1 class=HW entry=- status=0 hits=172 r0=0x001D0000 m8=- m4=0x001D0000 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=neglen_arraylength launching tick=0x00020FEF
+case=neglen_arraylength class=HW entry=- status=0 hits=172 r0=0xFFFFFFFC m8=- m4=0xFFFFFFFC m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=neglen_iaload_0 launching tick=0x00021D49
+case=neglen_iaload_0 class=HW entry=- status=0 hits=172 r0=0x0000000A m8=- m4=0x0000000A m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=neglen_iaload_3 launching tick=0x00022A75
+case=neglen_iaload_3 class=HW entry=- status=0 hits=172 r0=0x00000028 m8=- m4=0x00000028 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+CASE case=fadd_fp1 launching tick=0x000237C6
+case=fadd_fp1 class=HANDLER entry=98 status=1 hits=98 r0=0x00000001 m8=0x00000001 m4=0x00000002 m0=0x00000000 mp4=0x00000000 jmcr=0x60000001 cv410=0 exit=0x00000000
+CASE case=fdiv_fp1 launching tick=0x00024560
+case=fdiv_fp1 class=HANDLER entry=110 status=1 hits=110 r0=0x00000001 m8=0x00000001 m4=0x00000002 m0=0x00000000 mp4=0x00000000 jmcr=0x60000001 cv410=0 exit=0x00000000
+CASE case=i2f_fp1 launching tick=0x0002531C
+case=i2f_fp1 class=HANDLER entry=134 status=1 hits=134 r0=0x00000001 m8=- m4=0x00000001 m0=0x00000000 mp4=0x00000000 jmcr=0x60000001 cv410=0 exit=0x00000000
+CASE case=fcmpl_fp1 launching tick=0x00026096
+case=fcmpl_fp1 class=HANDLER entry=149 status=1 hits=149 r0=0x00000001 m8=0x00000001 m4=0x00000002 m0=0x00000000 mp4=0x00000000 jmcr=0x60000001 cv410=0 exit=0x00000000
+CASE case=dadd_fp1 launching tick=0x00026E11
+case=dadd_fp1 class=HANDLER entry=99 status=1 hits=99 r0=0x00000001 m8=0x00000001 m4=0x00000001 m0=0x00000000 mp4=0x00000000 jmcr=0x60000001 cv410=0 exit=0x00000000
+CASE case=iadd_fp1 launching tick=0x00027B8E
+case=iadd_fp1 class=HW entry=- status=0 hits=172 r0=0x00000003 m8=- m4=0x00000003 m0=0x00000000 mp4=0x00000000 jmcr=0x60000001 cv410=0 exit=0x00000000
+CASE case=iaload_fp1 launching tick=0x000288EE
+case=iaload_fp1 class=HW entry=- status=0 hits=172 r0=0x0000000A m8=- m4=0x0000000A m0=0x00000000 mp4=0x00000000 jmcr=0x60000001 cv410=0 exit=0x00000000
+CASE case=nop_fp1 launching tick=0x00029611
+case=nop_fp1 class=HW entry=- status=0 hits=172 r0=0x00000000 m8=- m4=- m0=0x00000000 mp4=0x00000000 jmcr=0x60000001 cv410=0 exit=0x00000000
+CASE case=reg_fadd launching tick=0x0002A316
+case=reg_fadd class=HANDLER entry=98 status=1 hits=98 r0=0x00000001 m8=0x00000001 m4=0x00000002 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+   HIT idx=98 lr=0x001D0002 cpsr=0x60000010 r0=0x00000001 r1=0x00000002 r2=0x00000000 r3=0x00000000 r4=0x001E0000 r5=0x00190000 r6=0x001A0008 r7=0x001B0000 r8=0x001D0003 r9=0x00017CB4 r10=0xFFFFFEF8 r11=0x0002FD88 r12=0x00015AB4 slr=0x001D0002 m8=0x00000001 m4=0x00000002 m0=0x00000000 mp4=0x00000000
+CASE case=reg_getfield launching tick=0x0002B352
+case=reg_getfield class=HANDLER entry=180 status=1 hits=180 r0=0x001E0000 m8=- m4=0x001E0000 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+   HIT idx=180 lr=0x001D0001 cpsr=0x60000010 r0=0x001E0000 r1=0x00000000 r2=0x00000000 r3=0x00000000 r4=0x001E0000 r5=0x00190000 r6=0x001A0004 r7=0x001B0000 r8=0x001D0004 r9=0x00017CD4 r10=0xFFFFFEF8 r11=0x0002FD88 r12=0x000163AC slr=0x001D0001 m8=- m4=0x001E0000 m0=0x00000000 mp4=0x00000000
+CASE case=reg_invokevirtual launching tick=0x0002C3D8
+case=reg_invokevirtual class=HANDLER entry=182 status=1 hits=182 r0=0x001E0000 m8=- m4=0x001E0000 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+   HIT idx=182 lr=0x001D0001 cpsr=0x60000010 r0=0x001E0000 r1=0x00000000 r2=0x00000000 r3=0x00000000 r4=0x001E0000 r5=0x00190000 r6=0x001A0004 r7=0x001B0000 r8=0x001D0004 r9=0x00017CF4 r10=0xFFFFFEF8 r11=0x0002FD88 r12=0x000163E4 slr=0x001D0001 m8=- m4=0x001E0000 m0=0x00000000 mp4=0x00000000
+CASE case=reg_tableswitch launching tick=0x0002D451
+case=reg_tableswitch class=HANDLER entry=170 status=1 hits=170 r0=0x00000001 m8=- m4=0x00000001 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0 exit=0x00000000
+   HIT idx=170 lr=0x001D0001 cpsr=0x60000010 r0=0x00000001 r1=0x00000000 r2=0x00000000 r3=0x00000000 r4=0x001E0000 r5=0x00190000 r6=0x001A0004 r7=0x001B0000 r8=0x001D0014 r9=0x00017D14 r10=0xFFFFFEF8 r11=0x0002FD88 r12=0x00016294 slr=0x001D0001 m8=- m4=0x00000001 m0=0x00000000 mp4=0x00000000
+==== JzExtra v1 DONE ====
+TALLY HANDLER=17 HW=26 SPECIAL=1 OTHER=0 NOHIT=0 FAULT=0 TIMEOUT=0 NORESULT=0

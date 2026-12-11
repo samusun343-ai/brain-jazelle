@@ -1,0 +1,4 @@
+CHILD START case=ok (berfault)
+CHILD tick=0x0002BC37
+STEP ok: no fault, exiting normally
+CHILD END case=ok (reached end)

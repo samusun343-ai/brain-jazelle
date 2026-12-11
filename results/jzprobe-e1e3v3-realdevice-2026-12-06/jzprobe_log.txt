@@ -1,0 +1,15 @@
+
+==== JzProbeE1E3 v3 START ====
+LAUNCH tick=0x0000649D
+CASE BEGIN e1_jidr
+CASE END e1_jidr exit=0x00000000
+----- child log e1_jidr -----
+CHILD START case=e1_jidr (v3)
+CHILD tick=0x00006520
+CHILD veh_handle=0x000302A0
+STEP e1_jidr: before MRC p14,7,c0 (JIDR)
+STEP e1_jidr: survived MRC
+E1 jidr=0x64100004
+CHILD END case=e1_jidr veh_fired=0x00000000
+----- end child log -----
+CASE BEGIN e3b_null

@@ -1,0 +1,1 @@
+STAGE op=0xFF config_written status=255

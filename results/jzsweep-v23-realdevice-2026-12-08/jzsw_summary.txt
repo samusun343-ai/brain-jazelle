@@ -1,0 +1,6 @@
+==== JzSweep v2.3 START ====
+cases=1 ops=0xFF warmup=op0x00 timeout_ms=20000
+LAUNCH tick=0x0000572B
+CASE op=0x00 name=nop launching tick=0x0000577B
+op=0x00 name=nop class=HW entry=- status=0 hits=172,260 exit=0x00000000
+CASE op=0xFF name=impdep2 launching tick=0x000065F6

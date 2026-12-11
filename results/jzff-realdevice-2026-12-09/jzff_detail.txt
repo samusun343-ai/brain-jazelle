@@ -1,0 +1,28 @@
+CHILD START case=2 op=0xFF name=impdep2_after_hw desc=ff_after_hw (jzff v1)
+CHILD tick=0x00010474
+FF coredll_handle=0x87FFE5B8
+FF api_CreateThread=0x40025A70
+FF api_SuspendThread=0x400261A8
+FF api_GetThreadContext=0x40026298
+FF api_GetExitCodeThread=0x400266E0
+FF api_ExitProcess=0x00000000
+FF api_GetCurrentProcess=0x00000000
+FF table=0x00190000
+FF jstack=0x001A0000
+FF locals=0x001B0000
+FF bytecode_addr=0x001D0000
+FF bytecode_end=0x001D0100
+FF array_addr=0x001E0000
+FF stub_first_addr=0x00016BBC
+FF stub255_addr=0x000187A0
+FF stub_last_addr=0x00018880
+FF exec_jazelle_addr=0x00016A2C
+FF local1=0x00000000
+FF seq len=5 bytes=03 04 05 06 FF
+E1 jidr=0x64100004
+FF worker_tid=0x05DD002E
+STEP: write JPR=0x1200, JMCR=0x20000001
+STEP: config written, before BXJ
+FF worker_exit=0x00000103
+MONITOR hb_beats_total=3
+CHILD END case=2

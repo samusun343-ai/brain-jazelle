@@ -1,0 +1,3 @@
+CHILD START case=udf (berfault)
+CHILD tick=0x0002CB20
+STEP udf: about to execute UDF 0xE7F000F0

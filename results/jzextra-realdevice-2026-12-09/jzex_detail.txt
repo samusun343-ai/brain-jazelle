@@ -1,0 +1,51 @@
+CHILD START case=reg_tableswitch (JzExtra v1)
+CHILD tick=0x0002D4DE
+Extra table=0x00190000
+Extra jstack=0x001A0000
+Extra locals=0x001B0000
+Extra bytecode_addr=0x001D0000
+Extra array_addr=0x001E0000
+Extra local0=0x001E0000
+Extra array_kind=0
+ array word0=0x00000000
+ array word1=0x00000004
+ array word2=0x0000000A
+ array word3=0x00000014
+ array word4=0x0000001E
+ array word5=0x00000028
+Extra jmcr=0x20000001
+Extra seq len=20 bytes=04 AA 00 00 00 00 00 C7 00 00 00 00 00 00 00 00 00 00 00 C7
+E1 jidr=0x64100004
+STEP: write JPR=0x1200, JMCR (case value)
+STEP: config written, before BXJ
+STEP: returned from exec_jazelle
+Extra status=0x00000001
+Extra status_global=0x00000001
+Extra records
+ hits_total=1
+ HITCOUNT idx=170 off=0x000002A8 count=1
+ HIT idx=170 off=0x000002A8
+  lr(java_pc)=0x001D0001
+  cpsr_at_entry=0x60000010
+  saved_lr=0x001D0001
+  r0=0x00000001
+  r1=0x00000000
+  r2=0x00000000
+  r3=0x00000000
+  r4=0x001E0000
+  r5=0x00190000
+  r6=0x001A0004
+  r7=0x001B0000
+  r8=0x001D0014
+  r9=0x00017D14
+  r10=0xFFFFFEF8
+  r11=0x0002FD88
+  r12=0x00016294
+  mem_mask=0x0000000E
+  mem[r6-8]=not_captured
+  mem[r6-4]=0x00000001
+  mem[r6]=0x00000000
+  mem[r6+4]=0x00000000
+EXTRA_RESULT case=reg_tableswitch class=HANDLER entry=170 status=1 hits=170 r0=0x00000001 m8=- m4=0x00000001 m0=0x00000000 mp4=0x00000000 jmcr=0x20000001 cv410=0
+STEP: restored JMCR=0 JPR=0
+CHILD END case=reg_tableswitch

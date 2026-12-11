@@ -1,0 +1,19 @@
+HB START case=0 op=0xFE
+HB case=0 tick=0x00005E39 stage=2 beats=1
+HB case=0 tick=0x00005F75 stage=2 beats=2
+HB case=0 tick=0x000060B2 stage=2 beats=3
+HB case=0 tick=0x000061EF stage=2 beats=4
+HB case=0 tick=0x0000632B stage=2 beats=5
+HB case=0 tick=0x00006467 stage=2 beats=6
+HB case=0 tick=0x000065A9 stage=2 beats=7
+HB case=0 tick=0x000066E8 stage=2 beats=8
+HB case=0 tick=0x0000682A stage=2 beats=9
+HB case=0 tick=0x00006940 stage=2 beats=10
+HB case=0 tick=0x00006949 stage=2 beats=11
+HB START case=1 op=0xFF
+HB case=1 tick=0x00006F9B stage=2 beats=1
+HB case=1 tick=0x00006FA5 stage=2 beats=2
+HB START case=2 op=0xFF
+HB case=2 tick=0x00011113 stage=0 beats=1
+HB case=2 tick=0x00011511 stage=2 beats=2
+HB case=2 tick=0x0001151A stage=2 beats=3

@@ -1,0 +1,11 @@
+==== JzFF v2 START ====
+cases=3 (0:control 0xFE, 1:0xFF, 2:0xFF after HW iconst_0..3) timeout_ms=30000 capture_delay_ms=3000 capture_samples=2 sample_gap_ms=400 monitor_cap_ms=25000
+LAUNCH tick=0x000050CB
+CASE case=0 op=0xFE name=impdep1 desc=control_fe launching tick=0x0000513F
+op=0xFE name=impdep1 class=HANDLER entry=254 status=1 hits=254,260 exit=0x00000000
+CASE case=1 op=0xFF name=impdep2 desc=ff_only launching tick=0x00006390
+op=0xFF name=impdep2 class=TIMEOUT entry=- status=- hits=- raw=STAGE op=0xFF config_written status=255 exit=0x00000103
+CASE case=2 op=0xFF name=impdep2_after_hw desc=ff_after_hw launching tick=0x0000FC91
+op=0xFF name=impdep2_after_hw class=TIMEOUT entry=- status=- hits=- raw=STAGE op=0xFF config_written status=255 exit=0x00000103
+==== JzFF v2 DONE ====
+TALLY HANDLER=1 HW=0 SPECIAL=0 OTHER=0 NOHIT=0 FAULT=0 TIMEOUT=2 NORESULT=0 CAPTURED=0 CAPTURE_FAIL=0

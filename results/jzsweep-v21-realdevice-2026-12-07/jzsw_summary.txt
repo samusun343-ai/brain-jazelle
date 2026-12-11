@@ -1,0 +1,126 @@
+==== JzSweep v2.1 START ====
+cases=165 ops=0x5B-0xFF warmup=op0x00 timeout_ms=20000
+LAUNCH tick=0x0000B64D
+CASE op=0x00 name=nop launching tick=0x0000B69E
+op=0x00 name=nop class=HW entry=- status=0 hits=172,260 exit=0x00000000
+CASE op=0x5B name=dup_x2 launching tick=0x0000C54E
+op=0x5B name=dup_x2 class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x5C name=dup2 launching tick=0x0000CFAC
+op=0x5C name=dup2 class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x5D name=dup2_x1 launching tick=0x0000DA1B
+op=0x5D name=dup2_x1 class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x5E name=dup2_x2 launching tick=0x0000E491
+op=0x5E name=dup2_x2 class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x5F name=swap launching tick=0x0000EF3C
+op=0x5F name=swap class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x60 name=iadd launching tick=0x0000F9B6
+op=0x60 name=iadd class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x61 name=ladd launching tick=0x0001041B
+op=0x61 name=ladd class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x62 name=fadd launching tick=0x00010EB6
+op=0x62 name=fadd class=HANDLER entry=98 status=1 hits=98 exit=0x00000000
+CASE op=0x63 name=dadd launching tick=0x00011856
+op=0x63 name=dadd class=HANDLER entry=99 status=1 hits=99 exit=0x00000000
+CASE op=0x64 name=isub launching tick=0x000121EF
+op=0x64 name=isub class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x65 name=lsub launching tick=0x00012C60
+op=0x65 name=lsub class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x66 name=fsub launching tick=0x00013712
+op=0x66 name=fsub class=HANDLER entry=102 status=1 hits=102 exit=0x00000000
+CASE op=0x67 name=dsub launching tick=0x000140C8
+op=0x67 name=dsub class=HANDLER entry=103 status=1 hits=103 exit=0x00000000
+CASE op=0x68 name=imul launching tick=0x00014ACA
+op=0x68 name=imul class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x69 name=lmul launching tick=0x00015549
+op=0x69 name=lmul class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x6A name=fmul launching tick=0x0001601D
+op=0x6A name=fmul class=HANDLER entry=106 status=1 hits=106 exit=0x00000000
+CASE op=0x6B name=dmul launching tick=0x000169FF
+op=0x6B name=dmul class=HANDLER entry=107 status=1 hits=107 exit=0x00000000
+CASE op=0x6C name=idiv launching tick=0x00017419
+op=0x6C name=idiv class=HANDLER entry=108 status=1 hits=108 exit=0x00000000
+CASE op=0x6D name=ldiv launching tick=0x00017DF1
+op=0x6D name=ldiv class=HANDLER entry=109 status=1 hits=109 exit=0x00000000
+CASE op=0x6E name=fdiv launching tick=0x00018832
+op=0x6E name=fdiv class=HANDLER entry=110 status=1 hits=110 exit=0x00000000
+CASE op=0x6F name=ddiv launching tick=0x0001920B
+op=0x6F name=ddiv class=HANDLER entry=111 status=1 hits=111 exit=0x00000000
+CASE op=0x70 name=irem launching tick=0x00019C12
+op=0x70 name=irem class=HANDLER entry=112 status=1 hits=112 exit=0x00000000
+CASE op=0x71 name=lrem launching tick=0x0001A608
+op=0x71 name=lrem class=HANDLER entry=113 status=1 hits=113 exit=0x00000000
+CASE op=0x72 name=frem launching tick=0x0001B012
+op=0x72 name=frem class=HANDLER entry=114 status=1 hits=114 exit=0x00000000
+CASE op=0x73 name=drem launching tick=0x0001BA0B
+op=0x73 name=drem class=HANDLER entry=115 status=1 hits=115 exit=0x00000000
+CASE op=0x74 name=ineg launching tick=0x0001C40B
+op=0x74 name=ineg class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x75 name=lneg launching tick=0x0001CE77
+op=0x75 name=lneg class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x76 name=fneg launching tick=0x0001D92B
+op=0x76 name=fneg class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x77 name=dneg launching tick=0x0001E38E
+op=0x77 name=dneg class=HANDLER entry=119 status=1 hits=119 exit=0x00000000
+CASE op=0x78 name=ishl launching tick=0x0001ED85
+op=0x78 name=ishl class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x79 name=lshl launching tick=0x0001F806
+op=0x79 name=lshl class=HANDLER entry=121 status=1 hits=121 exit=0x00000000
+CASE op=0x7A name=ishr launching tick=0x0002021E
+op=0x7A name=ishr class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x7B name=lshr launching tick=0x00020C6C
+op=0x7B name=lshr class=HANDLER entry=123 status=1 hits=123 exit=0x00000000
+CASE op=0x7C name=iushr launching tick=0x00021634
+op=0x7C name=iushr class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x7D name=lushr launching tick=0x000220AD
+op=0x7D name=lushr class=HANDLER entry=125 status=1 hits=125 exit=0x00000000
+CASE op=0x7E name=iand launching tick=0x00022ACB
+op=0x7E name=iand class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x7F name=land launching tick=0x00023559
+op=0x7F name=land class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x80 name=ior launching tick=0x0002402E
+op=0x80 name=ior class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x81 name=lor launching tick=0x00024AE3
+op=0x81 name=lor class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x82 name=ixor launching tick=0x0002559D
+op=0x82 name=ixor class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x83 name=lxor launching tick=0x00026033
+op=0x83 name=lxor class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x84 name=iinc launching tick=0x00026AEE
+op=0x84 name=iinc class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x85 name=i2l launching tick=0x00027565
+op=0x85 name=i2l class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x86 name=i2f launching tick=0x00027FC2
+op=0x86 name=i2f class=HANDLER entry=134 status=1 hits=134 exit=0x00000000
+CASE op=0x87 name=i2d launching tick=0x0002897E
+op=0x87 name=i2d class=HANDLER entry=135 status=1 hits=135 exit=0x00000000
+CASE op=0x88 name=l2i launching tick=0x0002931A
+op=0x88 name=l2i class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x89 name=l2f launching tick=0x00029D85
+op=0x89 name=l2f class=HANDLER entry=137 status=1 hits=137 exit=0x00000000
+CASE op=0x8A name=l2d launching tick=0x0002A73A
+op=0x8A name=l2d class=HANDLER entry=138 status=1 hits=138 exit=0x00000000
+CASE op=0x8B name=f2i launching tick=0x0002B0ED
+op=0x8B name=f2i class=HANDLER entry=139 status=1 hits=139 exit=0x00000000
+CASE op=0x8C name=f2l launching tick=0x0002BAAB
+op=0x8C name=f2l class=HANDLER entry=140 status=1 hits=140 exit=0x00000000
+CASE op=0x8D name=f2d launching tick=0x0002C456
+op=0x8D name=f2d class=HANDLER entry=141 status=1 hits=141 exit=0x00000000
+CASE op=0x8E name=d2i launching tick=0x0002CE12
+op=0x8E name=d2i class=HANDLER entry=142 status=1 hits=142 exit=0x00000000
+CASE op=0x8F name=d2l launching tick=0x0002D7C5
+op=0x8F name=d2l class=HANDLER entry=143 status=1 hits=143 exit=0x00000000
+CASE op=0x90 name=d2f launching tick=0x0002E189
+op=0x90 name=d2f class=HANDLER entry=144 status=1 hits=144 exit=0x00000000
+CASE op=0x91 name=i2b launching tick=0x0002EB8D
+op=0x91 name=i2b class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x92 name=i2c launching tick=0x0002F606
+op=0x92 name=i2c class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x93 name=i2s launching tick=0x00030096
+op=0x93 name=i2s class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x94 name=lcmp launching tick=0x00030B62
+op=0x94 name=lcmp class=HW entry=- status=0 hits=172 exit=0x00000000
+CASE op=0x95 name=fcmpl launching tick=0x000316FC
+op=0x95 name=fcmpl class=HANDLER entry=149 status=1 hits=149 exit=0x00000000
+CASE op=0x96 name=fcmpg launching tick=0x0003213F
+op=0x96 name=fcmpg class=HANDLER entry=150 status=1 hits=150 exit=0x00000000
+CASE op=0x97 name=dcmpl launching tick=0x00033396

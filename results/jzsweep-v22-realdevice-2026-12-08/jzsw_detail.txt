@@ -1,0 +1,12 @@
+CHILD START op=0xFF name=impdep2 (jzsweep v2.2)
+CHILD tick=0x000479AD
+Sweep table=0x00190000
+Sweep jstack=0x001A0000
+Sweep locals=0x001B0000
+Sweep bytecode_addr=0x001D0000
+Sweep array_addr=0x001E0000
+Sweep local1=0x00000000
+Sweep seq len=1 bytes=FF
+E1 jidr=0x64100004
+STEP: write JPR=0x1200, JMCR=0x20000001
+STEP: config written, before BXJ

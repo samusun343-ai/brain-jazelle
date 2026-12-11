@@ -1,0 +1,60 @@
+CHILD START case=e2_main (e2v2)
+CHILD tick=0x00046FA4
+E2 table=0x00190000
+E2 jstack=0x001A0000
+E2 locals=0x001B0000
+E2 bytecode_addr=0x001D0000
+E1 jidr=0x64100004
+STEP attempt 1: write JPR=0x1200, JMCR=0x20000001
+STEP attempt 1: config written, before BXJ
+STEP attempt 1: returned from exec_jazelle
+E2 status=0x00000000
+E2 status_global=0x00000000
+E2 attempt 1 records
+ hits_total=1
+ HITCOUNT idx=172 off=0x000002B0 count=1
+ HIT idx=172 off=0x000002B0
+  lr(java_pc)=0x001D0003
+  cpsr_at_entry=0x80000010
+  saved_lr=0x001D0003
+  r0=0x00000004
+  r1=0x00000002
+  r2=0x00000000
+  r3=0x00000000
+  r4=0x00000000
+  r5=0x00190000
+  r6=0x001A0004
+  r7=0x001B0000
+  r8=0x00000000
+  r9=0x000172BC
+  r10=0x0001502C
+  r11=0x0002FD7C
+  r12=0x00014134
+STEP attempt 1: restored JMCR=0 JPR=0
+STEP attempt 2: write JPR=0x1200, JMCR=0x20000001
+STEP attempt 2: config written, before BXJ
+STEP attempt 2: returned from exec_jazelle
+E2 status=0x00000000
+E2 status_global=0x00000000
+E2 attempt 2 records
+ hits_total=1
+ HITCOUNT idx=172 off=0x000002B0 count=1
+ HIT idx=172 off=0x000002B0
+  lr(java_pc)=0x001D0003
+  cpsr_at_entry=0x00000010
+  saved_lr=0x001D0003
+  r0=0x00000004
+  r1=0x00000002
+  r2=0x00000000
+  r3=0x00000000
+  r4=0x00000000
+  r5=0x00190000
+  r6=0x001A0004
+  r7=0x001B0000
+  r8=0x00000000
+  r9=0x000172BC
+  r10=0x0001502C
+  r11=0x0002FD7C
+  r12=0x00014134
+STEP attempt 2: restored JMCR=0 JPR=0
+CHILD END case=e2_main

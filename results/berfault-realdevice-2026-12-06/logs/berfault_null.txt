@@ -1,0 +1,3 @@
+CHILD START case=null (berfault)
+CHILD tick=0x0002BD4F
+STEP null: about to read address 0x00000000

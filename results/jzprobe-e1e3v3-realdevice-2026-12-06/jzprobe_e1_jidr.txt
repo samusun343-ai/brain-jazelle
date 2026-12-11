@@ -1,0 +1,7 @@
+CHILD START case=e1_jidr (v3)
+CHILD tick=0x00006520
+CHILD veh_handle=0x000302A0
+STEP e1_jidr: before MRC p14,7,c0 (JIDR)
+STEP e1_jidr: survived MRC
+E1 jidr=0x64100004
+CHILD END case=e1_jidr veh_fired=0x00000000
